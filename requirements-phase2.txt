@@ -1,0 +1,7 @@
+# Phase 2 top-level pins verified against PyPI on 2026-12-16.
+# Install into a local virtual environment when package-index access is available.
+numpy==2.5.5
+pandas==3.1.2
+scipy==1.18.1
+scikit-learn==1.10.0
+matplotlib==3.11.2

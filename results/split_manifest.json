@@ -1,0 +1,143 @@
+{
+  "assignment_file": "results/split_assignments.csv",
+  "assignment_file_sha256": "d418db71f6ab3c0177a4102cc7f270d1388cffd24e22e4fd23d9827a737a7364",
+  "dataset_sha256": "5e49baed7ed8110fde29b188b0d8038d13e798731e52239dc0480613b0d59992",
+  "plan_version": 1,
+  "python_version": "3.13.6",
+  "row_count": 200000,
+  "schema": [
+    "architecture_type",
+    "deployment_type",
+    "communication_type",
+    "num_services",
+    "num_databases",
+    "requests_per_second",
+    "avg_payload_kb",
+    "read_write_ratio",
+    "peak_traffic_multiplier",
+    "cpu_utilization_percent",
+    "memory_utilization_percent",
+    "network_latency_ms",
+    "packet_loss_percent",
+    "avg_latency_ms",
+    "p95_latency_ms",
+    "error_rate_percent",
+    "db_connection_pool_exhausted",
+    "retry_storm_detected",
+    "circuit_breaker_open",
+    "system_state",
+    "root_cause"
+  ],
+  "split_counts": {
+    "test": 40019,
+    "train": 119990,
+    "validation": 39991
+  },
+  "split_counts_by_architecture_state": {
+    "event_driven|cascading_failure": {
+      "test": 45,
+      "train": 132,
+      "validation": 44
+    },
+    "event_driven|degraded": {
+      "test": 4115,
+      "train": 12340,
+      "validation": 4113
+    },
+    "event_driven|healthy": {
+      "test": 3844,
+      "train": 11529,
+      "validation": 3843
+    },
+    "hybrid|cascading_failure": {
+      "test": 49,
+      "train": 142,
+      "validation": 47
+    },
+    "hybrid|degraded": {
+      "test": 5776,
+      "train": 17324,
+      "validation": 5774
+    },
+    "hybrid|healthy": {
+      "test": 2235,
+      "train": 6700,
+      "validation": 2233
+    },
+    "hybrid|total_outage": {
+      "test": 2,
+      "train": 1,
+      "validation": 0
+    },
+    "microservices|cascading_failure": {
+      "test": 47,
+      "train": 138,
+      "validation": 46
+    },
+    "microservices|degraded": {
+      "test": 5104,
+      "train": 15309,
+      "validation": 5103
+    },
+    "microservices|healthy": {
+      "test": 2737,
+      "train": 8209,
+      "validation": 2736
+    },
+    "microservices|total_outage": {
+      "test": 3,
+      "train": 4,
+      "validation": 1
+    },
+    "monolith|cascading_failure": {
+      "test": 53,
+      "train": 155,
+      "validation": 51
+    },
+    "monolith|degraded": {
+      "test": 1010,
+      "train": 3025,
+      "validation": 1008
+    },
+    "monolith|healthy": {
+      "test": 6971,
+      "train": 20913,
+      "validation": 6971
+    },
+    "serverless|cascading_failure": {
+      "test": 56,
+      "train": 164,
+      "validation": 54
+    },
+    "serverless|degraded": {
+      "test": 4694,
+      "train": 14080,
+      "validation": 4693
+    },
+    "serverless|healthy": {
+      "test": 3273,
+      "train": 9814,
+      "validation": 3271
+    },
+    "serverless|total_outage": {
+      "test": 5,
+      "train": 11,
+      "validation": 3
+    }
+  },
+  "split_definition": {
+    "algorithm": "Within each stratum, order zero-based CSV row indices by SHA-256(seed + ':' + row_index); assign floor(0.60*n) to train, then floor(0.20*n) to validation, remainder to test.",
+    "fractions": {
+      "test": 0.2,
+      "train": 0.6,
+      "validation": 0.2
+    },
+    "limitations": "Row-level split only. No temporal or system grouping is possible from the schema. Test metrics remain unopened until model and threshold choices are frozen.",
+    "seed": 42,
+    "strata": [
+      "architecture_type",
+      "system_state"
+    ]
+  },
+  "test_status": "Assigned for final evaluation; no model metrics computed on test."
+}

@@ -1,0 +1,25 @@
+{
+  "dataset_sha256": "5e49baed7ed8110fde29b188b0d8038d13e798731e52239dc0480613b0d59992",
+  "evaluation_scope": "Training-split descriptive prevalence only; no model or validation/test metric.",
+  "limitation": "A prevalence predictor ignores all features and does not estimate comparative architectural benefit.",
+  "severe_prevalence_baseline": 0.00622551879323277,
+  "severe_prevalence_wilson_95": {
+    "estimate": 0.00622551879323277,
+    "lower_95": 0.0057960044497271275,
+    "upper_95": 0.0066866483315384945
+  },
+  "split_manifest_sha256": "d96238631d850502f479c7742943323ecdcf4d5764749ee239b43f34a3b19ff2",
+  "train_rows": 119990,
+  "training_state_counts": {
+    "cascading_failure": 731,
+    "degraded": 62078,
+    "healthy": 57165,
+    "total_outage": 16
+  },
+  "unhealthy_prevalence_baseline": 0.5235852987748979,
+  "unhealthy_prevalence_wilson_95": {
+    "estimate": 0.5235852987748979,
+    "lower_95": 0.5207586558367746,
+    "upper_95": 0.5264104316029535
+  }
+}
