@@ -1,0 +1,28 @@
+{
+  "analysis_plan_file": "results/analysis_plan.json",
+  "analysis_plan_sha256": "ca4c44de9864a4c8772fba0f48b4dd1def60f5f77927b4b6348813b0527a5c35",
+  "command": "MPLCONFIGDIR=.mplconfig XDG_CACHE_HOME=.cache .venv/bin/python scripts/phase2_structural.py",
+  "cost_usd": 0,
+  "dataset_sha256": "5e49baed7ed8110fde29b188b0d8038d13e798731e52239dc0480613b0d59992",
+  "deviations": [
+    "Service quantile ties reduced monolith to three training-defined groups.",
+    "Deployment-specific severe-event support was often below the provisional 10-event minimum; unsupported profile estimates were withheld."
+  ],
+  "limitations": [
+    "Validation-profile intervals do not include model-fitting uncertainty.",
+    "No structural threshold selected; held-out confirmation not performed.",
+    "No time/system IDs; row-level split and bootstrap independence are unverified."
+  ],
+  "render_command": "MPLCONFIGDIR=.mplconfig XDG_CACHE_HOME=.cache .venv/bin/python scripts/phase2_structural_report.py",
+  "report_sha256": "ca3106e485792308c7aa104ee857e9aa6b3e83833dc21baf4d4de41ba8682126",
+  "results_sha256": "5a81becfd480472ec633fd222e2c8cc0d0a99e491ea09b3e245b6e03f85a215e",
+  "run_id": "phase2-within-architecture-structural-validation-v1",
+  "split_assignment_sha256": "d418db71f6ab3c0177a4102cc7f270d1388cffd24e22e4fd23d9827a737a7364",
+  "test_status": "No test rows used; test evaluation remains sealed.",
+  "versions": {
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "python": "3.13.6",
+    "scikit_learn": "1.10.0"
+  }
+}

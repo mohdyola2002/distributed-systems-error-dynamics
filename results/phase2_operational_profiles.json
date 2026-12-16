@@ -1,0 +1,1474 @@
+{
+  "by_architecture_state": {
+    "event_driven": {
+      "cascading_failure": {
+        "metrics": {
+          "avg_latency_ms": {
+            "max": 1186.63,
+            "median": 541.585,
+            "min": 443.86,
+            "p25": 510.56,
+            "p75": 604.2525,
+            "p95": 749.01
+          },
+          "cpu_utilization_percent": {
+            "max": 62.86,
+            "median": 13.9,
+            "min": 0.0,
+            "p25": 9.3475,
+            "p75": 22.755,
+            "p95": 35.625499999999995
+          },
+          "error_rate_percent": {
+            "max": 32.26,
+            "median": 28.68,
+            "min": 27.5,
+            "p25": 27.8825,
+            "p75": 29.6075,
+            "p95": 30.7915
+          },
+          "memory_utilization_percent": {
+            "max": 100.0,
+            "median": 58.78,
+            "min": 0.0,
+            "p25": 36.6775,
+            "p75": 85.85249999999999,
+            "p95": 100.0
+          },
+          "network_latency_ms": {
+            "max": 364.27,
+            "median": 140.755,
+            "min": 120.07,
+            "p25": 130.055,
+            "p75": 158.345,
+            "p95": 207.8455
+          },
+          "p95_latency_ms": {
+            "max": 2184.38,
+            "median": 911.3399999999999,
+            "min": 547.57,
+            "p25": 788.8625,
+            "p75": 1061.6374999999998,
+            "p95": 1322.8515
+          },
+          "packet_loss_percent": {
+            "max": 1.89,
+            "median": 0.23,
+            "min": 0.0,
+            "p25": 0.0,
+            "p75": 0.7124999999999999,
+            "p95": 1.240499999999999
+          }
+        },
+        "n": 132
+      },
+      "degraded": {
+        "metrics": {
+          "avg_latency_ms": {
+            "max": 1347.74,
+            "median": 245.615,
+            "min": 118.33,
+            "p25": 203.2375,
+            "p75": 305.5725,
+            "p95": 437.4439999999998
+          },
+          "cpu_utilization_percent": {
+            "max": 100.0,
+            "median": 14.74,
+            "min": 0.0,
+            "p25": 8.28,
+            "p75": 23.97,
+            "p95": 47.661499999999975
+          },
+          "error_rate_percent": {
+            "max": 14.11,
+            "median": 1.21,
+            "min": 0.0,
+            "p25": 0.43,
+            "p75": 2.22,
+            "p95": 4.23
+          },
+          "memory_utilization_percent": {
+            "max": 100.0,
+            "median": 76.6,
+            "min": 0.0,
+            "p25": 44.2475,
+            "p75": 100.0,
+            "p95": 100.0
+          },
+          "network_latency_ms": {
+            "max": 398.81,
+            "median": 39.6,
+            "min": 0.01,
+            "p25": 23.9975,
+            "p75": 60.31,
+            "p95": 104.82049999999998
+          },
+          "p95_latency_ms": {
+            "max": 2323.71,
+            "median": 408.28499999999997,
+            "min": 163.8,
+            "p25": 346.5975,
+            "p75": 515.1825,
+            "p95": 749.6704999999997
+          },
+          "packet_loss_percent": {
+            "max": 2.84,
+            "median": 0.31,
+            "min": 0.0,
+            "p25": 0.0,
+            "p75": 0.71,
+            "p95": 1.3
+          }
+        },
+        "n": 12340
+      },
+      "healthy": {
+        "metrics": {
+          "avg_latency_ms": {
+            "max": 246.58,
+            "median": 144.06,
+            "min": 61.85,
+            "p25": 119.77,
+            "p75": 167.32,
+            "p95": 202.898
+          },
+          "cpu_utilization_percent": {
+            "max": 67.11,
+            "median": 11.79,
+            "min": 0.0,
+            "p25": 6.37,
+            "p75": 18.5,
+            "p95": 32.43
+          },
+          "error_rate_percent": {
+            "max": 4.99,
+            "median": 0.98,
+            "min": 0.0,
+            "p25": 0.29,
+            "p75": 1.87,
+            "p95": 3.26
+          },
+          "memory_utilization_percent": {
+            "max": 100.0,
+            "median": 48.98,
+            "min": 0.0,
+            "p25": 23.72,
+            "p75": 79.46,
+            "p95": 100.0
+          },
+          "network_latency_ms": {
+            "max": 55.27,
+            "median": 9.65,
+            "min": 0.0,
+            "p25": 4.24,
+            "p75": 17.46,
+            "p95": 31.22
+          },
+          "p95_latency_ms": {
+            "max": 300.0,
+            "median": 226.66,
+            "min": 82.1,
+            "p25": 186.68,
+            "p75": 262.92,
+            "p95": 292.362
+          },
+          "packet_loss_percent": {
+            "max": 2.21,
+            "median": 0.29,
+            "min": 0.0,
+            "p25": 0.0,
+            "p75": 0.69,
+            "p95": 1.29
+          }
+        },
+        "n": 11529
+      }
+    },
+    "hybrid": {
+      "cascading_failure": {
+        "metrics": {
+          "avg_latency_ms": {
+            "max": 1455.77,
+            "median": 854.62,
+            "min": 683.4,
+            "p25": 789.185,
+            "p75": 962.9625,
+            "p95": 1243.6294999999993
+          },
+          "cpu_utilization_percent": {
+            "max": 51.18,
+            "median": 12.760000000000002,
+            "min": 0.0,
+            "p25": 6.5725,
+            "p75": 21.4575,
+            "p95": 36.989999999999974
+          },
+          "error_rate_percent": {
+            "max": 36.61,
+            "median": 31.06,
+            "min": 30.0,
+            "p25": 30.33,
+            "p75": 32.300000000000004,
+            "p95": 34.041999999999994
+          },
+          "memory_utilization_percent": {
+            "max": 100.0,
+            "median": 65.875,
+            "min": 0.0,
+            "p25": 31.1425,
+            "p75": 92.705,
+            "p95": 100.0
+          },
+          "network_latency_ms": {
+            "max": 260.66,
+            "median": 142.145,
+            "min": 120.12,
+            "p25": 129.625,
+            "p75": 164.935,
+            "p95": 215.32649999999998
+          },
+          "p95_latency_ms": {
+            "max": 2579.21,
+            "median": 1414.895,
+            "min": 913.42,
+            "p25": 1223.96,
+            "p75": 1642.52,
+            "p95": 1996.8239999999998
+          },
+          "packet_loss_percent": {
+            "max": 2.16,
+            "median": 0.3,
+            "min": 0.0,
+            "p25": 0.0,
+            "p75": 0.63,
+            "p95": 1.45
+          }
+        },
+        "n": 142
+      },
+      "degraded": {
+        "metrics": {
+          "avg_latency_ms": {
+            "max": 1516.65,
+            "median": 290.165,
+            "min": 108.86,
+            "p25": 228.0475,
+            "p75": 390.5125,
+            "p95": 604.9374999999998
+          },
+          "cpu_utilization_percent": {
+            "max": 100.0,
+            "median": 13.92,
+            "min": 0.0,
+            "p25": 7.72,
+            "p75": 22.4125,
+            "p95": 43.4
+          },
+          "error_rate_percent": {
+            "max": 14.54,
+            "median": 1.23,
+            "min": 0.0,
+            "p25": 0.42,
+            "p75": 2.32,
+            "p95": 4.28
+          },
+          "memory_utilization_percent": {
+            "max": 100.0,
+            "median": 71.015,
+            "min": 0.0,
+            "p25": 39.4275,
+            "p75": 99.31,
+            "p95": 100.0
+          },
+          "network_latency_ms": {
+            "max": 271.37,
+            "median": 30.54,
+            "min": 0.0,
+            "p25": 17.57,
+            "p75": 50.412499999999994,
+            "p95": 93.57249999999992
+          },
+          "p95_latency_ms": {
+            "max": 3120.98,
+            "median": 477.28999999999996,
+            "min": 164.54,
+            "p25": 377.415,
+            "p75": 650.2825,
+            "p95": 1031.5794999999998
+          },
+          "packet_loss_percent": {
+            "max": 2.69,
+            "median": 0.3,
+            "min": 0.0,
+            "p25": 0.0,
+            "p75": 0.71,
+            "p95": 1.3
+          }
+        },
+        "n": 17324
+      },
+      "healthy": {
+        "metrics": {
+          "avg_latency_ms": {
+            "max": 247.99,
+            "median": 155.925,
+            "min": 77.63,
+            "p25": 132.9325,
+            "p75": 179.95,
+            "p95": 214.2405
+          },
+          "cpu_utilization_percent": {
+            "max": 61.07,
+            "median": 11.33,
+            "min": 0.0,
+            "p25": 6.12,
+            "p75": 17.7125,
+            "p95": 30.65249999999996
+          },
+          "error_rate_percent": {
+            "max": 4.99,
+            "median": 1.03,
+            "min": 0.0,
+            "p25": 0.3,
+            "p75": 2.0025,
+            "p95": 3.49
+          },
+          "memory_utilization_percent": {
+            "max": 100.0,
+            "median": 45.42,
+            "min": 0.0,
+            "p25": 22.1575,
+            "p75": 75.49249999999999,
+            "p95": 100.0
+          },
+          "network_latency_ms": {
+            "max": 30.02,
+            "median": 5.97,
+            "min": 0.0,
+            "p25": 2.63,
+            "p75": 10.59,
+            "p95": 18.26
+          },
+          "p95_latency_ms": {
+            "max": 299.96,
+            "median": 242.22500000000002,
+            "min": 96.89,
+            "p25": 205.635,
+            "p75": 270.8525,
+            "p95": 294.2905
+          },
+          "packet_loss_percent": {
+            "max": 2.01,
+            "median": 0.28,
+            "min": 0.0,
+            "p25": 0.0,
+            "p75": 0.69,
+            "p95": 1.2704999999999926
+          }
+        },
+        "n": 6700
+      },
+      "total_outage": {
+        "metrics": {
+          "avg_latency_ms": {
+            "max": 454.83,
+            "median": 454.83,
+            "min": 454.83,
+            "p25": 454.83,
+            "p75": 454.83,
+            "p95": 454.83
+          },
+          "cpu_utilization_percent": {
+            "max": 100.0,
+            "median": 100.0,
+            "min": 100.0,
+            "p25": 100.0,
+            "p75": 100.0,
+            "p95": 100.0
+          },
+          "error_rate_percent": {
+            "max": 16.7,
+            "median": 16.7,
+            "min": 16.7,
+            "p25": 16.7,
+            "p75": 16.7,
+            "p95": 16.7
+          },
+          "memory_utilization_percent": {
+            "max": 20.56,
+            "median": 20.56,
+            "min": 20.56,
+            "p25": 20.56,
+            "p75": 20.56,
+            "p95": 20.56
+          },
+          "network_latency_ms": {
+            "max": 41.86,
+            "median": 41.86,
+            "min": 41.86,
+            "p25": 41.86,
+            "p75": 41.86,
+            "p95": 41.86
+          },
+          "p95_latency_ms": {
+            "max": 877.34,
+            "median": 877.34,
+            "min": 877.34,
+            "p25": 877.34,
+            "p75": 877.34,
+            "p95": 877.34
+          },
+          "packet_loss_percent": {
+            "max": 1.96,
+            "median": 1.96,
+            "min": 1.96,
+            "p25": 1.96,
+            "p75": 1.96,
+            "p95": 1.96
+          }
+        },
+        "n": 1
+      }
+    },
+    "microservices": {
+      "cascading_failure": {
+        "metrics": {
+          "avg_latency_ms": {
+            "max": 1090.58,
+            "median": 701.875,
+            "min": 316.8,
+            "p25": 645.325,
+            "p75": 750.0125,
+            "p95": 931.1395000000001
+          },
+          "cpu_utilization_percent": {
+            "max": 100.0,
+            "median": 14.055,
+            "min": 0.0,
+            "p25": 7.9174999999999995,
+            "p75": 19.72,
+            "p95": 36.678
+          },
+          "error_rate_percent": {
+            "max": 37.27,
+            "median": 33.635,
+            "min": 15.22,
+            "p25": 32.8125,
+            "p75": 34.7925,
+            "p95": 36.319
+          },
+          "memory_utilization_percent": {
+            "max": 100.0,
+            "median": 60.95,
+            "min": 0.0,
+            "p25": 32.9675,
+            "p75": 87.94,
+            "p95": 100.0
+          },
+          "network_latency_ms": {
+            "max": 242.5,
+            "median": 141.39,
+            "min": 18.94,
+            "p25": 130.605,
+            "p75": 159.385,
+            "p95": 202.22300000000004
+          },
+          "p95_latency_ms": {
+            "max": 2041.07,
+            "median": 1163.415,
+            "min": 535.88,
+            "p25": 992.8725,
+            "p75": 1356.3225,
+            "p95": 1700.0140000000001
+          },
+          "packet_loss_percent": {
+            "max": 1.67,
+            "median": 0.25,
+            "min": 0.0,
+            "p25": 0.0,
+            "p75": 0.7275,
+            "p95": 1.2215
+          }
+        },
+        "n": 138
+      },
+      "degraded": {
+        "metrics": {
+          "avg_latency_ms": {
+            "max": 1241.53,
+            "median": 267.44,
+            "min": 77.96,
+            "p25": 216.75,
+            "p75": 349.7,
+            "p95": 523.6039999999998
+          },
+          "cpu_utilization_percent": {
+            "max": 100.0,
+            "median": 14.04,
+            "min": 0.0,
+            "p25": 7.84,
+            "p75": 22.92,
+            "p95": 44.225999999999985
+          },
+          "error_rate_percent": {
+            "max": 14.99,
+            "median": 1.37,
+            "min": 0.0,
+            "p25": 0.46,
+            "p75": 2.51,
+            "p95": 4.775999999999986
+          },
+          "memory_utilization_percent": {
+            "max": 100.0,
+            "median": 73.03,
+            "min": 0.0,
+            "p25": 40.79,
+            "p75": 100.0,
+            "p95": 100.0
+          },
+          "network_latency_ms": {
+            "max": 275.55,
+            "median": 33.54,
+            "min": 0.0,
+            "p25": 20.08,
+            "p75": 53.83,
+            "p95": 97.79199999999997
+          },
+          "p95_latency_ms": {
+            "max": 2379.28,
+            "median": 443.68,
+            "min": 146.01,
+            "p25": 360.89,
+            "p75": 584.26,
+            "p95": 897.68
+          },
+          "packet_loss_percent": {
+            "max": 2.6,
+            "median": 0.3,
+            "min": 0.0,
+            "p25": 0.0,
+            "p75": 0.71,
+            "p95": 1.31
+          }
+        },
+        "n": 15309
+      },
+      "healthy": {
+        "metrics": {
+          "avg_latency_ms": {
+            "max": 247.62,
+            "median": 150.95,
+            "min": 71.1,
+            "p25": 127.51,
+            "p75": 175.35,
+            "p95": 209.78199999999998
+          },
+          "cpu_utilization_percent": {
+            "max": 60.36,
+            "median": 11.55,
+            "min": 0.0,
+            "p25": 6.17,
+            "p75": 18.23,
+            "p95": 31.363999999999976
+          },
+          "error_rate_percent": {
+            "max": 4.99,
+            "median": 1.14,
+            "min": 0.0,
+            "p25": 0.34,
+            "p75": 2.22,
+            "p95": 3.71
+          },
+          "memory_utilization_percent": {
+            "max": 100.0,
+            "median": 45.58,
+            "min": 0.0,
+            "p25": 22.58,
+            "p75": 74.95,
+            "p95": 100.0
+          },
+          "network_latency_ms": {
+            "max": 40.29,
+            "median": 7.25,
+            "min": 0.0,
+            "p25": 3.21,
+            "p75": 13.07,
+            "p95": 22.95
+          },
+          "p95_latency_ms": {
+            "max": 300.0,
+            "median": 236.73,
+            "min": 93.29,
+            "p25": 201.49,
+            "p75": 269.01,
+            "p95": 293.608
+          },
+          "packet_loss_percent": {
+            "max": 1.91,
+            "median": 0.29,
+            "min": 0.0,
+            "p25": 0.0,
+            "p75": 0.7,
+            "p95": 1.25
+          }
+        },
+        "n": 8209
+      },
+      "total_outage": {
+        "metrics": {
+          "avg_latency_ms": {
+            "max": 388.93,
+            "median": 288.625,
+            "min": 249.87,
+            "p25": 261.1575,
+            "p75": 331.48,
+            "p95": 377.44
+          },
+          "cpu_utilization_percent": {
+            "max": 100.0,
+            "median": 100.0,
+            "min": 100.0,
+            "p25": 100.0,
+            "p75": 100.0,
+            "p95": 100.0
+          },
+          "error_rate_percent": {
+            "max": 16.78,
+            "median": 15.64,
+            "min": 15.16,
+            "p25": 15.235,
+            "p75": 16.21,
+            "p95": 16.666
+          },
+          "memory_utilization_percent": {
+            "max": 93.13,
+            "median": 38.65,
+            "min": 11.8,
+            "p25": 17.7925,
+            "p75": 66.41499999999999,
+            "p95": 87.78699999999998
+          },
+          "network_latency_ms": {
+            "max": 22.63,
+            "median": 8.645,
+            "min": 3.71,
+            "p25": 5.592499999999999,
+            "p75": 13.96,
+            "p95": 20.895999999999994
+          },
+          "p95_latency_ms": {
+            "max": 542.18,
+            "median": 457.2,
+            "min": 370.76,
+            "p25": 408.08,
+            "p75": 505.955,
+            "p95": 534.935
+          },
+          "packet_loss_percent": {
+            "max": 1.45,
+            "median": 1.015,
+            "min": 0.83,
+            "p25": 0.86,
+            "p75": 1.2325,
+            "p95": 1.4064999999999999
+          }
+        },
+        "n": 4
+      }
+    },
+    "monolith": {
+      "cascading_failure": {
+        "metrics": {
+          "avg_latency_ms": {
+            "max": 436.17,
+            "median": 247.26,
+            "min": 171.82,
+            "p25": 223.56,
+            "p75": 266.58500000000004,
+            "p95": 323.59999999999997
+          },
+          "cpu_utilization_percent": {
+            "max": 98.74,
+            "median": 13.69,
+            "min": 0.0,
+            "p25": 7.835000000000001,
+            "p75": 20.955,
+            "p95": 41.403
+          },
+          "error_rate_percent": {
+            "max": 32.06,
+            "median": 23.34,
+            "min": 22.5,
+            "p25": 22.825,
+            "p75": 24.075,
+            "p95": 25.488
+          },
+          "memory_utilization_percent": {
+            "max": 100.0,
+            "median": 72.81,
+            "min": 0.0,
+            "p25": 33.67,
+            "p75": 99.08500000000001,
+            "p95": 100.0
+          },
+          "network_latency_ms": {
+            "max": 270.46,
+            "median": 138.6,
+            "min": 120.27,
+            "p25": 127.89500000000001,
+            "p75": 160.20499999999998,
+            "p95": 193.89299999999997
+          },
+          "p95_latency_ms": {
+            "max": 762.25,
+            "median": 393.78,
+            "min": 215.32,
+            "p25": 338.84000000000003,
+            "p75": 476.20500000000004,
+            "p95": 570.502
+          },
+          "packet_loss_percent": {
+            "max": 1.66,
+            "median": 0.31,
+            "min": 0.0,
+            "p25": 0.0,
+            "p75": 0.655,
+            "p95": 1.2549999999999992
+          }
+        },
+        "n": 155
+      },
+      "degraded": {
+        "metrics": {
+          "avg_latency_ms": {
+            "max": 401.51,
+            "median": 188.01,
+            "min": 101.34,
+            "p25": 169.97,
+            "p75": 215.31,
+            "p95": 263.17799999999994
+          },
+          "cpu_utilization_percent": {
+            "max": 100.0,
+            "median": 20.84,
+            "min": 0.0,
+            "p25": 11.72,
+            "p75": 36.11,
+            "p95": 70.958
+          },
+          "error_rate_percent": {
+            "max": 11.44,
+            "median": 1.32,
+            "min": 0.0,
+            "p25": 0.54,
+            "p75": 2.32,
+            "p95": 5.715999999999994
+          },
+          "memory_utilization_percent": {
+            "max": 100.0,
+            "median": 93.7,
+            "min": 0.0,
+            "p25": 69.13,
+            "p75": 100.0,
+            "p95": 100.0
+          },
+          "network_latency_ms": {
+            "max": 280.4,
+            "median": 59.08,
+            "min": 0.1,
+            "p25": 35.21,
+            "p75": 87.78,
+            "p95": 138.19199999999995
+          },
+          "p95_latency_ms": {
+            "max": 830.64,
+            "median": 340.42,
+            "min": 135.7,
+            "p25": 315.5,
+            "p75": 380.84,
+            "p95": 470.6359999999996
+          },
+          "packet_loss_percent": {
+            "max": 2.93,
+            "median": 0.3,
+            "min": 0.0,
+            "p25": 0.0,
+            "p75": 0.71,
+            "p95": 1.2879999999999974
+          }
+        },
+        "n": 3025
+      },
+      "healthy": {
+        "metrics": {
+          "avg_latency_ms": {
+            "max": 244.53,
+            "median": 119.39,
+            "min": 40.35,
+            "p25": 93.17,
+            "p75": 140.58,
+            "p95": 173.30399999999997
+          },
+          "cpu_utilization_percent": {
+            "max": 72.46,
+            "median": 12.29,
+            "min": 0.0,
+            "p25": 6.74,
+            "p75": 19.45,
+            "p95": 34.58799999999996
+          },
+          "error_rate_percent": {
+            "max": 4.99,
+            "median": 0.84,
+            "min": 0.0,
+            "p25": 0.27,
+            "p75": 1.57,
+            "p95": 2.73
+          },
+          "memory_utilization_percent": {
+            "max": 100.0,
+            "median": 57.18,
+            "min": 0.0,
+            "p25": 29.14,
+            "p75": 88.38,
+            "p95": 100.0
+          },
+          "network_latency_ms": {
+            "max": 145.91,
+            "median": 17.87,
+            "min": 0.0,
+            "p25": 7.65,
+            "p75": 34.51,
+            "p95": 69.01799999999996
+          },
+          "p95_latency_ms": {
+            "max": 300.0,
+            "median": 189.57,
+            "min": 53.44,
+            "p25": 147.97,
+            "p75": 233.41,
+            "p95": 281.0699999999999
+          },
+          "packet_loss_percent": {
+            "max": 2.52,
+            "median": 0.3,
+            "min": 0.0,
+            "p25": 0.0,
+            "p75": 0.7,
+            "p95": 1.27
+          }
+        },
+        "n": 20913
+      }
+    },
+    "serverless": {
+      "cascading_failure": {
+        "metrics": {
+          "avg_latency_ms": {
+            "max": 761.84,
+            "median": 437.03,
+            "min": 325.72,
+            "p25": 406.02250000000004,
+            "p75": 481.5825,
+            "p95": 595.5550000000001
+          },
+          "cpu_utilization_percent": {
+            "max": 100.0,
+            "median": 13.585,
+            "min": 0.0,
+            "p25": 7.53,
+            "p75": 21.4275,
+            "p95": 61.10499999999999
+          },
+          "error_rate_percent": {
+            "max": 49.22,
+            "median": 36.305,
+            "min": 15.01,
+            "p25": 35.3875,
+            "p75": 37.725,
+            "p95": 39.522999999999996
+          },
+          "memory_utilization_percent": {
+            "max": 100.0,
+            "median": 73.09,
+            "min": 0.0,
+            "p25": 43.0675,
+            "p75": 96.865,
+            "p95": 100.0
+          },
+          "network_latency_ms": {
+            "max": 303.47,
+            "median": 138.82,
+            "min": 8.99,
+            "p25": 128.60750000000002,
+            "p75": 160.23499999999999,
+            "p95": 209.952
+          },
+          "p95_latency_ms": {
+            "max": 1435.42,
+            "median": 742.325,
+            "min": 448.15,
+            "p25": 624.13,
+            "p75": 850.9975,
+            "p95": 1089.7354999999998
+          },
+          "packet_loss_percent": {
+            "max": 2.57,
+            "median": 0.28500000000000003,
+            "min": 0.0,
+            "p25": 0.0,
+            "p75": 0.75,
+            "p95": 1.2439999999999998
+          }
+        },
+        "n": 164
+      },
+      "degraded": {
+        "metrics": {
+          "avg_latency_ms": {
+            "max": 697.64,
+            "median": 227.02,
+            "min": 96.55,
+            "p25": 196.39,
+            "p75": 269.52,
+            "p95": 357.15399999999994
+          },
+          "cpu_utilization_percent": {
+            "max": 100.0,
+            "median": 14.74,
+            "min": 0.0,
+            "p25": 8.39,
+            "p75": 23.9925,
+            "p95": 46.030999999999985
+          },
+          "error_rate_percent": {
+            "max": 14.97,
+            "median": 1.54,
+            "min": 0.0,
+            "p25": 0.54,
+            "p75": 2.84,
+            "p95": 5.24
+          },
+          "memory_utilization_percent": {
+            "max": 100.0,
+            "median": 78.11500000000001,
+            "min": 0.0,
+            "p25": 47.32,
+            "p75": 100.0,
+            "p95": 100.0
+          },
+          "network_latency_ms": {
+            "max": 266.89,
+            "median": 33.495000000000005,
+            "min": 0.0,
+            "p25": 17.365000000000002,
+            "p75": 56.082499999999996,
+            "p95": 99.97199999999997
+          },
+          "p95_latency_ms": {
+            "max": 1373.41,
+            "median": 384.19500000000005,
+            "min": 141.33,
+            "p25": 337.84,
+            "p75": 455.9725,
+            "p95": 626.5745
+          },
+          "packet_loss_percent": {
+            "max": 2.57,
+            "median": 0.31,
+            "min": 0.0,
+            "p25": 0.0,
+            "p75": 0.7224999999999999,
+            "p95": 1.33
+          }
+        },
+        "n": 14080
+      },
+      "healthy": {
+        "metrics": {
+          "avg_latency_ms": {
+            "max": 249.9,
+            "median": 158.625,
+            "min": 91.36,
+            "p25": 137.9475,
+            "p75": 182.2,
+            "p95": 212.917
+          },
+          "cpu_utilization_percent": {
+            "max": 58.42,
+            "median": 11.21,
+            "min": 0.0,
+            "p25": 5.942500000000001,
+            "p75": 17.5975,
+            "p95": 29.98
+          },
+          "error_rate_percent": {
+            "max": 4.99,
+            "median": 1.2,
+            "min": 0.0,
+            "p25": 0.35,
+            "p75": 2.34,
+            "p95": 3.8635000000000037
+          },
+          "memory_utilization_percent": {
+            "max": 100.0,
+            "median": 42.0,
+            "min": 0.0,
+            "p25": 20.7225,
+            "p75": 70.89,
+            "p95": 100.0
+          },
+          "network_latency_ms": {
+            "max": 73.17,
+            "median": 10.34,
+            "min": 0.0,
+            "p25": 4.49,
+            "p75": 19.2675,
+            "p95": 36.563500000000005
+          },
+          "p95_latency_ms": {
+            "max": 300.0,
+            "median": 246.17,
+            "min": 119.46,
+            "p25": 213.24,
+            "p75": 272.95,
+            "p95": 294.7435
+          },
+          "packet_loss_percent": {
+            "max": 1.78,
+            "median": 0.29,
+            "min": 0.0,
+            "p25": 0.0,
+            "p75": 0.69,
+            "p95": 1.23
+          }
+        },
+        "n": 9814
+      },
+      "total_outage": {
+        "metrics": {
+          "avg_latency_ms": {
+            "max": 507.6,
+            "median": 335.46,
+            "min": 259.75,
+            "p25": 325.74,
+            "p75": 372.375,
+            "p95": 456.845
+          },
+          "cpu_utilization_percent": {
+            "max": 100.0,
+            "median": 100.0,
+            "min": 92.48,
+            "p25": 100.0,
+            "p75": 100.0,
+            "p95": 100.0
+          },
+          "error_rate_percent": {
+            "max": 16.75,
+            "median": 15.69,
+            "min": 15.14,
+            "p25": 15.55,
+            "p75": 15.915,
+            "p95": 16.405
+          },
+          "memory_utilization_percent": {
+            "max": 100.0,
+            "median": 76.05,
+            "min": 0.99,
+            "p25": 60.16,
+            "p75": 96.38,
+            "p95": 100.0
+          },
+          "network_latency_ms": {
+            "max": 99.19,
+            "median": 29.65,
+            "min": 4.87,
+            "p25": 9.805,
+            "p75": 36.155,
+            "p95": 69.965
+          },
+          "p95_latency_ms": {
+            "max": 753.02,
+            "median": 581.11,
+            "min": 413.07,
+            "p25": 508.765,
+            "p75": 609.525,
+            "p95": 747.0
+          },
+          "packet_loss_percent": {
+            "max": 1.39,
+            "median": 0.6,
+            "min": 0.41,
+            "p25": 0.5549999999999999,
+            "p75": 0.72,
+            "p95": 1.185
+          }
+        },
+        "n": 11
+      }
+    }
+  },
+  "dataset_sha256": "5e49baed7ed8110fde29b188b0d8038d13e798731e52239dc0480613b0d59992",
+  "flags_by_architecture_state": {
+    "event_driven": {
+      "cascading_failure": {
+        "circuit_breaker_open": {
+          "n": 132,
+          "n_positive": 132
+        },
+        "db_connection_pool_exhausted": {
+          "n": 132,
+          "n_positive": 0
+        },
+        "retry_storm_detected": {
+          "n": 132,
+          "n_positive": 132
+        }
+      },
+      "degraded": {
+        "circuit_breaker_open": {
+          "n": 12340,
+          "n_positive": 0
+        },
+        "db_connection_pool_exhausted": {
+          "n": 12340,
+          "n_positive": 21
+        },
+        "retry_storm_detected": {
+          "n": 12340,
+          "n_positive": 0
+        }
+      },
+      "healthy": {
+        "circuit_breaker_open": {
+          "n": 11529,
+          "n_positive": 0
+        },
+        "db_connection_pool_exhausted": {
+          "n": 11529,
+          "n_positive": 0
+        },
+        "retry_storm_detected": {
+          "n": 11529,
+          "n_positive": 0
+        }
+      }
+    },
+    "hybrid": {
+      "cascading_failure": {
+        "circuit_breaker_open": {
+          "n": 142,
+          "n_positive": 142
+        },
+        "db_connection_pool_exhausted": {
+          "n": 142,
+          "n_positive": 0
+        },
+        "retry_storm_detected": {
+          "n": 142,
+          "n_positive": 142
+        }
+      },
+      "degraded": {
+        "circuit_breaker_open": {
+          "n": 17324,
+          "n_positive": 0
+        },
+        "db_connection_pool_exhausted": {
+          "n": 17324,
+          "n_positive": 24
+        },
+        "retry_storm_detected": {
+          "n": 17324,
+          "n_positive": 0
+        }
+      },
+      "healthy": {
+        "circuit_breaker_open": {
+          "n": 6700,
+          "n_positive": 0
+        },
+        "db_connection_pool_exhausted": {
+          "n": 6700,
+          "n_positive": 0
+        },
+        "retry_storm_detected": {
+          "n": 6700,
+          "n_positive": 0
+        }
+      },
+      "total_outage": {
+        "circuit_breaker_open": {
+          "n": 1,
+          "n_positive": 0
+        },
+        "db_connection_pool_exhausted": {
+          "n": 1,
+          "n_positive": 0
+        },
+        "retry_storm_detected": {
+          "n": 1,
+          "n_positive": 0
+        }
+      }
+    },
+    "microservices": {
+      "cascading_failure": {
+        "circuit_breaker_open": {
+          "n": 138,
+          "n_positive": 136
+        },
+        "db_connection_pool_exhausted": {
+          "n": 138,
+          "n_positive": 2
+        },
+        "retry_storm_detected": {
+          "n": 138,
+          "n_positive": 136
+        }
+      },
+      "degraded": {
+        "circuit_breaker_open": {
+          "n": 15309,
+          "n_positive": 0
+        },
+        "db_connection_pool_exhausted": {
+          "n": 15309,
+          "n_positive": 24
+        },
+        "retry_storm_detected": {
+          "n": 15309,
+          "n_positive": 0
+        }
+      },
+      "healthy": {
+        "circuit_breaker_open": {
+          "n": 8209,
+          "n_positive": 0
+        },
+        "db_connection_pool_exhausted": {
+          "n": 8209,
+          "n_positive": 0
+        },
+        "retry_storm_detected": {
+          "n": 8209,
+          "n_positive": 0
+        }
+      },
+      "total_outage": {
+        "circuit_breaker_open": {
+          "n": 4,
+          "n_positive": 0
+        },
+        "db_connection_pool_exhausted": {
+          "n": 4,
+          "n_positive": 0
+        },
+        "retry_storm_detected": {
+          "n": 4,
+          "n_positive": 0
+        }
+      }
+    },
+    "monolith": {
+      "cascading_failure": {
+        "circuit_breaker_open": {
+          "n": 155,
+          "n_positive": 0
+        },
+        "db_connection_pool_exhausted": {
+          "n": 155,
+          "n_positive": 0
+        },
+        "retry_storm_detected": {
+          "n": 155,
+          "n_positive": 155
+        }
+      },
+      "degraded": {
+        "circuit_breaker_open": {
+          "n": 3025,
+          "n_positive": 0
+        },
+        "db_connection_pool_exhausted": {
+          "n": 3025,
+          "n_positive": 27
+        },
+        "retry_storm_detected": {
+          "n": 3025,
+          "n_positive": 0
+        }
+      },
+      "healthy": {
+        "circuit_breaker_open": {
+          "n": 20913,
+          "n_positive": 0
+        },
+        "db_connection_pool_exhausted": {
+          "n": 20913,
+          "n_positive": 0
+        },
+        "retry_storm_detected": {
+          "n": 20913,
+          "n_positive": 0
+        }
+      }
+    },
+    "serverless": {
+      "cascading_failure": {
+        "circuit_breaker_open": {
+          "n": 164,
+          "n_positive": 158
+        },
+        "db_connection_pool_exhausted": {
+          "n": 164,
+          "n_positive": 6
+        },
+        "retry_storm_detected": {
+          "n": 164,
+          "n_positive": 158
+        }
+      },
+      "degraded": {
+        "circuit_breaker_open": {
+          "n": 14080,
+          "n_positive": 0
+        },
+        "db_connection_pool_exhausted": {
+          "n": 14080,
+          "n_positive": 16
+        },
+        "retry_storm_detected": {
+          "n": 14080,
+          "n_positive": 0
+        }
+      },
+      "healthy": {
+        "circuit_breaker_open": {
+          "n": 9814,
+          "n_positive": 0
+        },
+        "db_connection_pool_exhausted": {
+          "n": 9814,
+          "n_positive": 0
+        },
+        "retry_storm_detected": {
+          "n": 9814,
+          "n_positive": 0
+        }
+      },
+      "total_outage": {
+        "circuit_breaker_open": {
+          "n": 11,
+          "n_positive": 0
+        },
+        "db_connection_pool_exhausted": {
+          "n": 11,
+          "n_positive": 0
+        },
+        "retry_storm_detected": {
+          "n": 11,
+          "n_positive": 0
+        }
+      }
+    }
+  },
+  "root_causes_by_architecture_state": {
+    "event_driven": {
+      "cascading_failure": {
+        "network_partition": 47,
+        "service_dependency_failure": 85
+      },
+      "degraded": {
+        "cpu_saturation": 49,
+        "database_lock": 6,
+        "network_partition": 95,
+        "none": 12190
+      },
+      "healthy": {
+        "none": 11529
+      }
+    },
+    "hybrid": {
+      "cascading_failure": {
+        "network_partition": 55,
+        "service_dependency_failure": 87
+      },
+      "degraded": {
+        "cpu_saturation": 53,
+        "database_lock": 8,
+        "network_partition": 101,
+        "none": 17162
+      },
+      "healthy": {
+        "none": 6700
+      },
+      "total_outage": {
+        "cpu_saturation": 1
+      }
+    },
+    "microservices": {
+      "cascading_failure": {
+        "cpu_saturation": 2,
+        "network_partition": 47,
+        "service_dependency_failure": 89
+      },
+      "degraded": {
+        "cpu_saturation": 49,
+        "database_lock": 5,
+        "network_partition": 117,
+        "none": 15138
+      },
+      "healthy": {
+        "none": 8209
+      },
+      "total_outage": {
+        "cpu_saturation": 4
+      }
+    },
+    "monolith": {
+      "cascading_failure": {
+        "cpu_saturation": 1,
+        "network_partition": 47,
+        "service_dependency_failure": 107
+      },
+      "degraded": {
+        "cpu_saturation": 55,
+        "database_lock": 6,
+        "network_partition": 100,
+        "none": 2864
+      },
+      "healthy": {
+        "none": 20913
+      }
+    },
+    "serverless": {
+      "cascading_failure": {
+        "cpu_saturation": 7,
+        "network_partition": 58,
+        "service_dependency_failure": 99
+      },
+      "degraded": {
+        "cpu_saturation": 41,
+        "database_lock": 5,
+        "network_partition": 109,
+        "none": 13925
+      },
+      "healthy": {
+        "none": 9814
+      },
+      "total_outage": {
+        "cpu_saturation": 11
+      }
+    }
+  },
+  "scope": "Training split only; operational fields are post-deployment descriptive indicators.",
+  "split_assignment_sha256": "d418db71f6ab3c0177a4102cc7f270d1388cffd24e22e4fd23d9827a737a7364",
+  "versions": {
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "python": "3.13.6",
+    "scipy": "1.18.1"
+  }
+}

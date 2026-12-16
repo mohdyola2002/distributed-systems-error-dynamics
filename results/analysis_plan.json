@@ -32,7 +32,7 @@
   "model_protocol": {
     "training_population": "Non-monolith rows with 5-59 services for comparative recommendation model; monolith is excluded from comparative model because it has no size overlap with alternatives.",
     "models": [
-      "Logistic regression (C=1.0, L2, unweighted) with training-fitted standardization/one-hot encoding and pairwise interactions among architecture, deployment and workload features.",
+      "Logistic regression (alpha=1.0, L2, unweighted; equivalent to C=1.0) with training-fitted standardization/one-hot encoding and pairwise interactions among architecture, deployment and workload features.",
       "Random forest (250 trees, min_samples_leaf=50, max_features=sqrt, unweighted, random_state=42)."
     ],
     "probability_calibration": "Sigmoid calibration using five-fold stratified cross-validation on training only; seed 42. No class resampling or weights, to preserve prevalence calibration.",
@@ -41,6 +41,26 @@
     "risk_profile_estimand": "For each deployment, predict each non-monolith candidate's risk over the same validation workload profiles within a four-variable central support box derived from training only. These are conditional model estimates for the synthetic data, not causal effects or future predictions.",
     "bootstrap": "1,000 paired resamples of validation reference workload profiles, seed 42; intervals quantify reference-profile sampling only, not model fitting or data-generation uncertainty.",
     "test_policy": "No test predictions/metrics until model choice and thresholds are frozen using training and validation."
+  },
+  "structural_protocol": {
+    "unit": "Within-architecture row-level association; no causal interpretation.",
+    "features": "Compare workload/deployment adjusted logistic models with a model adding training-defined service-count quartiles and database one-versus-multiple category. Monolith database count is constant and is non-estimable.",
+    "preprocessing": "All quantile cut points, encoding, scaling and sigmoid calibration are fit using training rows only; 5-fold stratified CV calibration, seed 42.",
+    "validation": "Report validation Brier, AP and ROC-AUC for workload-only and structural models; report adjusted predicted risks over shared training-defined workload support for each structural group.",
+    "threshold_policy": "No structural/operational threshold will be claimed from validation profiles alone. The unhealthy 5 percentage-point meaningful-change criterion remains provisional; severe threshold criterion is unspecified. Any candidate must later pass held-out confirmation and bootstrap stability requirements.",
+    "test_policy": "Structural analyses use training/validation only; no test predictions until final protocol and all candidates are frozen."
+  },
+  "frozen_test_evaluation": {
+    "frozen_at_stage": "After validation model selection, before any test prediction.",
+    "split_assignment_sha256": "d418db71f6ab3c0177a4102cc7f270d1388cffd24e22e4fd23d9827a737a7364",
+    "selected_recommendation_models": {"unhealthy": "logistic_interactions", "severe": "random_forest"},
+    "validation_classification_cutoffs": {"unhealthy": 0.37889364191923647, "severe": 0.008065200421774823},
+    "cutoff_meaning": "Validation maximum-F1 classification cutoffs only; not operational risk thresholds.",
+    "fit_policy": "Refit selected calibrated model using training rows only, with frozen parameters and five-fold CV calibration. Do not refit on validation before test evaluation.",
+    "test_metrics": ["average_precision", "prevalence_baseline", "roc_auc", "brier_score", "calibration_slope_intercept", "confusion_metrics_at_frozen_validation_cutoff", "per_architecture_counts_and_metrics"],
+    "uncertainty": "1,000 stratified bootstrap resamples of test outcomes, seed 42; row independence remains an unverified assumption.",
+    "structural_confirmation": "Refit workload-only and workload-plus-structure within-architecture models on training only; evaluate both on test once and report paired Brier difference. No model selection based on this result.",
+    "test_reuse_policy": "Test is for final reporting only. Do not alter features, models, cutoffs, support gates, or thresholds based on test results."
   },
   "status": "Frozen before any Phase 2 model evaluation. Label generation semantics still require reconciliation; baseline results are descriptive of this synthetic dataset only."
 }

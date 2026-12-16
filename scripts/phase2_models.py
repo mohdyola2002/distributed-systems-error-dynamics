@@ -65,7 +65,7 @@ def calibration_summary(y: np.ndarray, p: np.ndarray) -> dict[str, float | None]
     z = np.log(np.clip(p, eps, 1-eps) / (1-np.clip(p, eps, 1-eps))).reshape(-1, 1)
     if len(np.unique(y)) < 2:
         return {"intercept": None, "slope": None}
-    calibrator = LogisticRegression(C=1e6, solver="lbfgs", max_iter=1000)
+    calibrator = LogisticRegression(alpha=1e-6, solver="lbfgs", max_iter=1000)
     calibrator.fit(z, y)
     return {"intercept": float(calibrator.intercept_[0]), "slope": float(calibrator.coef_[0, 0])}
 
@@ -94,7 +94,7 @@ def model_pipelines() -> dict[str, object]:
     logistic = Pipeline([
         ("preprocess", logistic_preprocess),
         ("pairwise", PolynomialFeatures(degree=2, interaction_only=True, include_bias=False)),
-        ("model", LogisticRegression(C=1.0, penalty="l2", solver="lbfgs", max_iter=2000,
+        ("model", LogisticRegression(alpha=1.0, solver="lbfgs", max_iter=2000,
                                       class_weight=None, random_state=SEED)),
     ])
     forest_preprocess = ColumnTransformer([
@@ -115,7 +115,7 @@ def calibrated(estimator: object) -> CalibratedClassifierCV:
     return CalibratedClassifierCV(estimator=estimator, method="sigmoid", cv=folds, ensemble=False)
 
 
-def bootstrap_profile_means(predictions: dict[str, np.ndarray], reps: int = 1000) -> dict[str, dict[str, float]]:
+def bootstrap_profile_means(predictions: dict[str, np.ndarray], reps: int = 1000) -> dict[str, object]:
     names = list(predictions)
     n = len(predictions[names[0]])
     rng = np.random.default_rng(SEED)
@@ -124,10 +124,20 @@ def bootstrap_profile_means(predictions: dict[str, np.ndarray], reps: int = 1000
         idx = rng.integers(0, n, size=n)
         for name in names:
             draws[name][b] = predictions[name][idx].mean()
-    return {name: {"mean": float(predictions[name].mean()),
-                   "lower_95": float(np.quantile(draws[name], .025)),
-                   "upper_95": float(np.quantile(draws[name], .975))}
-            for name in names}
+    risks = {name: {"mean": float(predictions[name].mean()),
+                    "lower_95": float(np.quantile(draws[name], .025)),
+                    "upper_95": float(np.quantile(draws[name], .975))}
+             for name in names}
+    differences = {}
+    for i, left in enumerate(names):
+        for right in names[i+1:]:
+            diff_draw = draws[left] - draws[right]
+            key = f"{left}_minus_{right}"
+            differences[key] = {"mean_difference": float(predictions[left].mean()-predictions[right].mean()),
+                                "lower_95": float(np.quantile(diff_draw, .025)),
+                                "upper_95": float(np.quantile(diff_draw, .975))}
+    return {"candidate_risk_profile_bootstrap": risks,
+            "paired_candidate_differences": differences}
 
 
 def main() -> None:
@@ -142,28 +152,22 @@ def main() -> None:
 
     train_idx = set(assignments.loc[assignments.split == "train", "row_index"].astype(int))
     val_idx = set(assignments.loc[assignments.split == "validation", "row_index"].astype(int))
-    rows, row_splits = [], []
+    rows, retained_indices = [], []
     with DATA.open("r", newline="", encoding="utf-8-sig") as stream:
         reader = csv.DictReader(stream)
         for i, row in enumerate(reader):
             # Test rows are deliberately discarded before feature/target parsing.
             if i not in train_idx and i not in val_idx:
                 continue
-            row_splits.append("train" if i in train_idx else "validation")
+            retained_indices.append(i)
             rows.append(row)
     df = pd.DataFrame(rows)
     df[WORKLOAD] = df[WORKLOAD].astype(float)
     df["num_services"] = df["num_services"].astype(int)
-    df = df[(df.num_services >= 5) & (df.architecture_type.isin(ARCHS))].reset_index(drop=True)
-    split = np.asarray(row_splits)[np.asarray([i in train_idx or i in val_idx for i in range(len(assignments))])]
-    # The retained dataframe order follows CSV row order; reconstruct retained row split safely.
-    retained_assignments = assignments[assignments.split.isin(["train", "validation"])].copy()
-    retained_assignments = retained_assignments[retained_assignments.architecture_type.isin(ARCHS)]
-    retained_assignments = retained_assignments.merge(
-        pd.DataFrame({"row_index": list(range(200000))}), on="row_index", how="inner")
-    retained_assignments = retained_assignments[
-        (retained_assignments.row_index.isin(train_idx | val_idx))]
-    model_split = retained_assignments.split.to_numpy()
+    eligible_rows = (df.num_services >= 5) & df.architecture_type.isin(ARCHS)
+    df = df.loc[eligible_rows].reset_index(drop=True)
+    model_split = assignments.set_index("row_index").loc[
+        np.asarray(retained_indices)[eligible_rows.to_numpy()], "split"].to_numpy()
     if len(model_split) != len(df):
         raise SystemExit("Training/validation row alignment failed")
     train_mask, val_mask = model_split == "train", model_split == "validation"
@@ -175,7 +179,9 @@ def main() -> None:
                  "test_used": 0},
         "models": {}, "selection": {}, "risk_profiles": {},
         "versions": {"python": platform.python_version(), "numpy": np.__version__,
-                     "pandas": pd.__version__, "scikit_learn": sklearn.__version__},
+                     "pandas": pd.__version__, "scikit_learn": sklearn.__version__,
+                     "scipy": __import__("scipy").__version__,
+                     "matplotlib": __import__("matplotlib").__version__},
         "test_status": "Untouched; no test predictions or metrics computed.",
     }
     fitted: dict[tuple[str, str], object] = {}
@@ -292,9 +298,10 @@ def main() -> None:
             risk_summary = bootstrap_profile_means(per_arch_preds)
             deployment_out["targets"][target] = {
                 "selected_model": selected,
-                "conditional_risk_by_candidate": risk_summary,
-                "ranking_by_mean_risk": sorted(ARCHS, key=lambda a: risk_summary[a]["mean"]),
-                "interpretation": "Conditional association ranking among non-monolith candidates for this validation reference workload distribution; not a causal or future prediction.",
+                **risk_summary,
+                "ordering_by_validation_profile_mean": sorted(
+                    ARCHS, key=lambda a: risk_summary["candidate_risk_profile_bootstrap"][a]["mean"]),
+                "interpretation": "Exploratory conditional association estimates on a validation reference workload distribution; intervals reflect profile sampling only, not model or generator uncertainty. This is not a causal/future prediction or a finalized recommendation.",
             }
         results["risk_profiles"][deployment] = deployment_out
 

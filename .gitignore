@@ -2,3 +2,7 @@
 .venv/
 __pycache__/
 *.py[cod]
+.mplconfig/
+.cache/
+.cache/
+.mplconfig/

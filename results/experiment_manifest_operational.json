@@ -1,0 +1,22 @@
+{
+  "analysis_plan_sha256": "ca4c44de9864a4c8772fba0f48b4dd1def60f5f77927b4b6348813b0527a5c35",
+  "command": ".venv/bin/python scripts/phase2_operational_profiles.py",
+  "cost_usd": 0,
+  "dataset_sha256": "5e49baed7ed8110fde29b188b0d8038d13e798731e52239dc0480613b0d59992",
+  "limitations": [
+    "Descriptive post-deployment associations only.",
+    "Recorded causes not independently verified.",
+    "No threshold or causal diagnosis asserted."
+  ],
+  "population": "Training split only; no test outcomes read.",
+  "report_sha256": "1fdc8db7199bb93754d4aa7750f2db31428245c403470e0b1dac70db3572bf81",
+  "results_sha256": "c58cbc466248435cab30844aa22c163abd7164a81e633928484bec0fed127652",
+  "run_id": "phase2-operational-root-cause-descriptive-v1",
+  "split_assignment_sha256": "d418db71f6ab3c0177a4102cc7f270d1388cffd24e22e4fd23d9827a737a7364",
+  "versions": {
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "python": "3.13.6",
+    "scipy": "1.18.1"
+  }
+}

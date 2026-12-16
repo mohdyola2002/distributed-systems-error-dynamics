@@ -1,0 +1,792 @@
+{
+  "dataset_sha256": "5e49baed7ed8110fde29b188b0d8038d13e798731e52239dc0480613b0d59992",
+  "models": {
+    "severe": {
+      "candidates": {
+        "logistic_interactions": {
+          "average_precision": 0.014801242750122725,
+          "average_precision_above_prevalence": true,
+          "beats_constant_prevalence_brier": false,
+          "brier_score": 0.006079849282847117,
+          "calibration_curve_quantile_10": {
+            "fraction_positive": [
+              0.006255864873318737,
+              0.004067584480600751,
+              0.007822277847309137,
+              0.00688360450563204,
+              0.005632040050062578,
+              0.007822277847309137,
+              0.005632040050062578,
+              0.0031289111389236545,
+              0.005632040050062578,
+              0.008135168961201502
+            ],
+            "mean_predicted": [
+              0.004125248784775357,
+              0.004938816462733431,
+              0.00528078304664878,
+              0.005544857452042797,
+              0.005776063896537771,
+              0.005998887187860344,
+              0.006247485706049033,
+              0.006571082347558427,
+              0.007095850797426852,
+              0.01032375555092776
+            ]
+          },
+          "calibration_slope_intercept": {
+            "intercept": -0.1889009546379116,
+            "slope": 0.9627069893792403
+          },
+          "roc_auc": 0.4988094027318355,
+          "validation_max_f1_threshold": {
+            "confusion_matrix_tn_fp_fn_tp": [
+              [
+                31699,
+                67
+              ],
+              [
+                188,
+                7
+              ]
+            ],
+            "f1": 0.05204460966542751,
+            "precision": 0.0945945945945946,
+            "recall": 0.035897435897435895,
+            "threshold": 0.022133357950595397
+          },
+          "validation_prevalence_baseline": 0.006101185820218391
+        },
+        "random_forest": {
+          "average_precision": 0.014364771432253128,
+          "average_precision_above_prevalence": true,
+          "beats_constant_prevalence_brier": true,
+          "brier_score": 0.006061445315439511,
+          "calibration_curve_quantile_10": {
+            "fraction_positive": [
+              0.004379105411323116,
+              0.006570713391739674,
+              0.004380475594493116,
+              0.0037546933667083854,
+              0.006257822277847309,
+              0.006257822277847309,
+              0.005319148936170213,
+              0.0071964956195244055,
+              0.007509386733416771,
+              0.009386733416770964
+            ],
+            "mean_predicted": [
+              0.0050274769896360445,
+              0.005468814935444937,
+              0.005701808944942175,
+              0.005895538064272288,
+              0.006074376443445979,
+              0.006247987259621956,
+              0.00643110542811806,
+              0.00663669134701784,
+              0.006896105851079556,
+              0.007503825859360687
+            ]
+          },
+          "calibration_slope_intercept": {
+            "intercept": -0.1895504849284087,
+            "slope": 0.9658278307058926
+          },
+          "roc_auc": 0.5595556933150587,
+          "validation_max_f1_threshold": {
+            "confusion_matrix_tn_fp_fn_tp": [
+              [
+                31559,
+                207
+              ],
+              [
+                185,
+                10
+              ]
+            ],
+            "f1": 0.04854368932038835,
+            "precision": 0.04608294930875576,
+            "recall": 0.05128205128205128,
+            "threshold": 0.008065200421774823
+          },
+          "validation_prevalence_baseline": 0.006101185820218391
+        }
+      },
+      "constant_training_prevalence_brier": 0.00606396655083164,
+      "selected_model": "random_forest",
+      "selection_reason": "Lowest validation Brier among candidates beating the constant-prevalence Brier and validation AP baseline.",
+      "train_n": 95897,
+      "train_positive": 592,
+      "validation_n": 31961,
+      "validation_positive": 195,
+      "validation_prevalence": 0.006101185820218391
+    },
+    "unhealthy": {
+      "candidates": {
+        "logistic_interactions": {
+          "average_precision": 0.7934243528884679,
+          "average_precision_above_prevalence": true,
+          "beats_constant_prevalence_brier": true,
+          "brier_score": 0.20695587081302583,
+          "calibration_curve_quantile_10": {
+            "fraction_positive": [
+              0.33249921801689086,
+              0.42083854818523153,
+              0.49499374217772213,
+              0.5600750938673341,
+              0.6076345431789737,
+              0.6376720901126408,
+              0.7083854818523154,
+              0.763767209011264,
+              0.8010012515644556,
+              0.8926783479349186
+            ],
+            "mean_predicted": [
+              0.3092176103727265,
+              0.42071370927358465,
+              0.49550388541150425,
+              0.5558115295488453,
+              0.6099711415109479,
+              0.659341267894299,
+              0.7097001271692472,
+              0.7588411622490593,
+              0.8074508545909059,
+              0.8829424307076944
+            ]
+          },
+          "calibration_slope_intercept": {
+            "intercept": 0.012895376905042279,
+            "slope": 0.9810988348280905
+          },
+          "roc_auc": 0.7053181695439757,
+          "validation_max_f1_threshold": {
+            "confusion_matrix_tn_fp_fn_tp": [
+              [
+                2212,
+                9871
+              ],
+              [
+                1097,
+                18781
+              ]
+            ],
+            "f1": 0.7739954667216155,
+            "precision": 0.6554865279910652,
+            "recall": 0.9448133615051816,
+            "threshold": 0.37889364191923647
+          },
+          "validation_prevalence_baseline": 0.6219454960733394
+        },
+        "random_forest": {
+          "average_precision": 0.7922857603595019,
+          "average_precision_above_prevalence": true,
+          "beats_constant_prevalence_brier": true,
+          "brier_score": 0.20698998183803624,
+          "calibration_curve_quantile_10": {
+            "fraction_positive": [
+              0.33593994369721614,
+              0.4120775969962453,
+              0.4978097622027534,
+              0.5528785982478097,
+              0.6145181476846058,
+              0.6451814768460575,
+              0.7018147684605757,
+              0.7578222778473092,
+              0.8103879849812266,
+              0.8911138923654568
+            ],
+            "mean_predicted": [
+              0.31951668318544807,
+              0.41622394597468126,
+              0.4914805557731756,
+              0.5549686585581523,
+              0.6112390219684679,
+              0.6590937883675345,
+              0.7095964142430522,
+              0.7585199362258591,
+              0.8074215421458902,
+              0.8816767944009396
+            ]
+          },
+          "calibration_slope_intercept": {
+            "intercept": 0.009176749813945999,
+            "slope": 0.9895259385437687
+          },
+          "roc_auc": 0.7050573257276571,
+          "validation_max_f1_threshold": {
+            "confusion_matrix_tn_fp_fn_tp": [
+              [
+                2632,
+                9451
+              ],
+              [
+                1358,
+                18520
+              ]
+            ],
+            "f1": 0.774101862107881,
+            "precision": 0.6621143327017268,
+            "recall": 0.9316832679343998,
+            "threshold": 0.39622914736998494
+          },
+          "validation_prevalence_baseline": 0.6219454960733394
+        }
+      },
+      "constant_training_prevalence_brier": 0.23512929655904835,
+      "selected_model": "logistic_interactions",
+      "selection_reason": "Lowest validation Brier among candidates beating the constant-prevalence Brier and validation AP baseline.",
+      "train_n": 95897,
+      "train_positive": 59645,
+      "validation_n": 31961,
+      "validation_positive": 19878,
+      "validation_prevalence": 0.6219454960733394
+    }
+  },
+  "risk_profiles": {
+    "cloud": {
+      "eligible": true,
+      "intervals_note": "Four-dimensional marginal central-90% interval intersection by deployment, fit on training only.",
+      "profile_bootstrap_note": "Paired bootstrap over validation workload profiles only; model-fitting and generator uncertainty are not included.",
+      "targets": {
+        "severe": {
+          "candidate_risk_profile_bootstrap": {
+            "event_driven": {
+              "lower_95": 0.006014057656519918,
+              "mean": 0.006028493862493716,
+              "upper_95": 0.006042919357818592
+            },
+            "hybrid": {
+              "lower_95": 0.006199044020414855,
+              "mean": 0.006214752187213732,
+              "upper_95": 0.006228335816865646
+            },
+            "microservices": {
+              "lower_95": 0.006194308761127902,
+              "mean": 0.006207720433318394,
+              "upper_95": 0.006221480732069726
+            },
+            "serverless": {
+              "lower_95": 0.0061886536567573106,
+              "mean": 0.006204254797104746,
+              "upper_95": 0.006219155299142876
+            }
+          },
+          "interpretation": "Exploratory conditional association estimates on a validation reference workload distribution; intervals reflect profile sampling only, not model or generator uncertainty. This is not a causal/future prediction or a finalized recommendation.",
+          "ordering_by_validation_profile_mean": [
+            "event_driven",
+            "serverless",
+            "microservices",
+            "hybrid"
+          ],
+          "paired_candidate_differences": {
+            "event_driven_minus_hybrid": {
+              "lower_95": -0.0002027533527132519,
+              "mean_difference": -0.00018625832472001554,
+              "upper_95": -0.00017104753193342655
+            },
+            "event_driven_minus_microservices": {
+              "lower_95": -0.00019526903273983475,
+              "mean_difference": -0.00017922657082467767,
+              "upper_95": -0.00016464876126368207
+            },
+            "event_driven_minus_serverless": {
+              "lower_95": -0.00019258097498791517,
+              "mean_difference": -0.0001757609346110297,
+              "upper_95": -0.00015965644860487435
+            },
+            "hybrid_minus_microservices": {
+              "lower_95": -8.521206539473616e-06,
+              "mean_difference": 7.031753895337875e-06,
+              "upper_95": 2.3268551012432647e-05
+            },
+            "hybrid_minus_serverless": {
+              "lower_95": -9.156051744045211e-06,
+              "mean_difference": 1.049739010898585e-05,
+              "upper_95": 3.0209945506670294e-05
+            },
+            "microservices_minus_serverless": {
+              "lower_95": -1.4382985212818556e-05,
+              "mean_difference": 3.4656362136479754e-06,
+              "upper_95": 2.186716425743482e-05
+            }
+          },
+          "selected_model": "random_forest"
+        },
+        "unhealthy": {
+          "candidate_risk_profile_bootstrap": {
+            "event_driven": {
+              "lower_95": 0.5084751396485637,
+              "mean": 0.511590424263813,
+              "upper_95": 0.5147886554781161
+            },
+            "hybrid": {
+              "lower_95": 0.7105873312394841,
+              "mean": 0.713086738591674,
+              "upper_95": 0.715589097589246
+            },
+            "microservices": {
+              "lower_95": 0.647434715923094,
+              "mean": 0.6502213520158795,
+              "upper_95": 0.65304749420314
+            },
+            "serverless": {
+              "lower_95": 0.5808356132103689,
+              "mean": 0.5849611468023975,
+              "upper_95": 0.5890924887391451
+            }
+          },
+          "interpretation": "Exploratory conditional association estimates on a validation reference workload distribution; intervals reflect profile sampling only, not model or generator uncertainty. This is not a causal/future prediction or a finalized recommendation.",
+          "ordering_by_validation_profile_mean": [
+            "event_driven",
+            "serverless",
+            "microservices",
+            "hybrid"
+          ],
+          "paired_candidate_differences": {
+            "event_driven_minus_hybrid": {
+              "lower_95": -0.20220709906592257,
+              "mean_difference": -0.20149631432786108,
+              "upper_95": -0.2007970245148209
+            },
+            "event_driven_minus_microservices": {
+              "lower_95": -0.13904172383242522,
+              "mean_difference": -0.13863092775206654,
+              "upper_95": -0.13821633173690115
+            },
+            "event_driven_minus_serverless": {
+              "lower_95": -0.07439915407937554,
+              "mean_difference": -0.07337072253858457,
+              "upper_95": -0.07235394820887261
+            },
+            "hybrid_minus_microservices": {
+              "lower_95": 0.062486256136951544,
+              "mean_difference": 0.06286538657579455,
+              "upper_95": 0.06324597069684211
+            },
+            "hybrid_minus_serverless": {
+              "lower_95": 0.12647839572852854,
+              "mean_difference": 0.12812559178927652,
+              "upper_95": 0.12976082070405265
+            },
+            "microservices_minus_serverless": {
+              "lower_95": 0.06397851731275013,
+              "mean_difference": 0.06526020521348197,
+              "upper_95": 0.06657238132688709
+            }
+          },
+          "selected_model": "logistic_interactions"
+        }
+      },
+      "training_intervals": {
+        "avg_payload_kb": [
+          9.473,
+          142.11
+        ],
+        "peak_traffic_multiplier": [
+          1.16,
+          3.84
+        ],
+        "read_write_ratio": [
+          0.43,
+          0.92
+        ],
+        "requests_per_second": [
+          47.41,
+          454.0139999999995
+        ]
+      },
+      "training_support_counts": {
+        "event_driven": {
+          "n": 5164,
+          "severe_events": 27,
+          "unhealthy_events": 2622
+        },
+        "hybrid": {
+          "n": 5249,
+          "severe_events": 40,
+          "unhealthy_events": 3740
+        },
+        "microservices": {
+          "n": 5205,
+          "severe_events": 36,
+          "unhealthy_events": 3368
+        },
+        "serverless": {
+          "n": 5354,
+          "severe_events": 35,
+          "unhealthy_events": 3128
+        }
+      },
+      "validation_reference_profiles": 6906
+    },
+    "hybrid": {
+      "eligible": true,
+      "intervals_note": "Four-dimensional marginal central-90% interval intersection by deployment, fit on training only.",
+      "profile_bootstrap_note": "Paired bootstrap over validation workload profiles only; model-fitting and generator uncertainty are not included.",
+      "targets": {
+        "severe": {
+          "candidate_risk_profile_bootstrap": {
+            "event_driven": {
+              "lower_95": 0.006077172766382712,
+              "mean": 0.006092643175453541,
+              "upper_95": 0.006107900988386449
+            },
+            "hybrid": {
+              "lower_95": 0.005729548346295671,
+              "mean": 0.005744577278740682,
+              "upper_95": 0.005760209287939552
+            },
+            "microservices": {
+              "lower_95": 0.00596036520893187,
+              "mean": 0.005975079109677416,
+              "upper_95": 0.005988704382348098
+            },
+            "serverless": {
+              "lower_95": 0.006175339677969626,
+              "mean": 0.006193616572416207,
+              "upper_95": 0.0062123977091799705
+            }
+          },
+          "interpretation": "Exploratory conditional association estimates on a validation reference workload distribution; intervals reflect profile sampling only, not model or generator uncertainty. This is not a causal/future prediction or a finalized recommendation.",
+          "ordering_by_validation_profile_mean": [
+            "hybrid",
+            "microservices",
+            "event_driven",
+            "serverless"
+          ],
+          "paired_candidate_differences": {
+            "event_driven_minus_hybrid": {
+              "lower_95": 0.0003326861040156835,
+              "mean_difference": 0.0003480658967128583,
+              "upper_95": 0.00036352791088869226
+            },
+            "event_driven_minus_microservices": {
+              "lower_95": 0.00010086121497401165,
+              "mean_difference": 0.00011756406577612469,
+              "upper_95": 0.00013482333926923256
+            },
+            "event_driven_minus_serverless": {
+              "lower_95": -0.00012305920774651776,
+              "mean_difference": -0.00010097339696266659,
+              "upper_95": -7.936713332289385e-05
+            },
+            "hybrid_minus_microservices": {
+              "lower_95": -0.0002462726277964214,
+              "mean_difference": -0.00023050183093673363,
+              "upper_95": -0.00021310420068155794
+            },
+            "hybrid_minus_serverless": {
+              "lower_95": -0.00047063230078343653,
+              "mean_difference": -0.0004490392936755249,
+              "upper_95": -0.0004268517910505343
+            },
+            "microservices_minus_serverless": {
+              "lower_95": -0.0002382421953408597,
+              "mean_difference": -0.00021853746273879128,
+              "upper_95": -0.00019811396973355152
+            }
+          },
+          "selected_model": "random_forest"
+        },
+        "unhealthy": {
+          "candidate_risk_profile_bootstrap": {
+            "event_driven": {
+              "lower_95": 0.5030402049230421,
+              "mean": 0.5065429024961732,
+              "upper_95": 0.5093336492579635
+            },
+            "hybrid": {
+              "lower_95": 0.7215968259678744,
+              "mean": 0.7241611623139822,
+              "upper_95": 0.7262978736436072
+            },
+            "microservices": {
+              "lower_95": 0.6430853545000595,
+              "mean": 0.6461212539999117,
+              "upper_95": 0.6486653963476536
+            },
+            "serverless": {
+              "lower_95": 0.5799594686964277,
+              "mean": 0.5844168642605873,
+              "upper_95": 0.5880580415170754
+            }
+          },
+          "interpretation": "Exploratory conditional association estimates on a validation reference workload distribution; intervals reflect profile sampling only, not model or generator uncertainty. This is not a causal/future prediction or a finalized recommendation.",
+          "ordering_by_validation_profile_mean": [
+            "event_driven",
+            "serverless",
+            "microservices",
+            "hybrid"
+          ],
+          "paired_candidate_differences": {
+            "event_driven_minus_hybrid": {
+              "lower_95": -0.21847169477440584,
+              "mean_difference": -0.21761825981780902,
+              "upper_95": -0.2168389386465625
+            },
+            "event_driven_minus_microservices": {
+              "lower_95": -0.14000551934119237,
+              "mean_difference": -0.13957835150373854,
+              "upper_95": -0.13917364639976917
+            },
+            "event_driven_minus_serverless": {
+              "lower_95": -0.0787871528221948,
+              "mean_difference": -0.07787396176441408,
+              "upper_95": -0.07684060961957487
+            },
+            "hybrid_minus_microservices": {
+              "lower_95": 0.07762636960827153,
+              "mean_difference": 0.07803990831407048,
+              "upper_95": 0.07852687448088566
+            },
+            "hybrid_minus_serverless": {
+              "lower_95": 0.1382452872761405,
+              "mean_difference": 0.13974429805339494,
+              "upper_95": 0.14161220426614665
+            },
+            "microservices_minus_serverless": {
+              "lower_95": 0.06053870458264532,
+              "mean_difference": 0.06170438973932446,
+              "upper_95": 0.06313152070049535
+            }
+          },
+          "selected_model": "logistic_interactions"
+        }
+      },
+      "training_intervals": {
+        "avg_payload_kb": [
+          9.920000000000002,
+          142.179
+        ],
+        "peak_traffic_multiplier": [
+          1.15,
+          3.85
+        ],
+        "read_write_ratio": [
+          0.43,
+          0.92
+        ],
+        "requests_per_second": [
+          47.684000000000005,
+          459.974
+        ]
+      },
+      "training_support_counts": {
+        "event_driven": {
+          "n": 5191,
+          "severe_events": 35,
+          "unhealthy_events": 2604
+        },
+        "hybrid": {
+          "n": 5331,
+          "severe_events": 22,
+          "unhealthy_events": 3847
+        },
+        "microservices": {
+          "n": 5214,
+          "severe_events": 27,
+          "unhealthy_events": 3361
+        },
+        "serverless": {
+          "n": 5194,
+          "severe_events": 41,
+          "unhealthy_events": 3031
+        }
+      },
+      "validation_reference_profiles": 6942
+    },
+    "on_prem": {
+      "eligible": true,
+      "intervals_note": "Four-dimensional marginal central-90% interval intersection by deployment, fit on training only.",
+      "profile_bootstrap_note": "Paired bootstrap over validation workload profiles only; model-fitting and generator uncertainty are not included.",
+      "targets": {
+        "severe": {
+          "candidate_risk_profile_bootstrap": {
+            "event_driven": {
+              "lower_95": 0.005823938480519883,
+              "mean": 0.005838557750133149,
+              "upper_95": 0.005853327196395683
+            },
+            "hybrid": {
+              "lower_95": 0.006049539224361033,
+              "mean": 0.006065421193092291,
+              "upper_95": 0.006081324347265203
+            },
+            "microservices": {
+              "lower_95": 0.0059522783697991966,
+              "mean": 0.005966913812778396,
+              "upper_95": 0.005981482203532698
+            },
+            "serverless": {
+              "lower_95": 0.00612964583295359,
+              "mean": 0.00614439862353271,
+              "upper_95": 0.006157560851393907
+            }
+          },
+          "interpretation": "Exploratory conditional association estimates on a validation reference workload distribution; intervals reflect profile sampling only, not model or generator uncertainty. This is not a causal/future prediction or a finalized recommendation.",
+          "ordering_by_validation_profile_mean": [
+            "event_driven",
+            "microservices",
+            "hybrid",
+            "serverless"
+          ],
+          "paired_candidate_differences": {
+            "event_driven_minus_hybrid": {
+              "lower_95": -0.0002455085910532682,
+              "mean_difference": -0.00022686344295914235,
+              "upper_95": -0.00020758254777904664
+            },
+            "event_driven_minus_microservices": {
+              "lower_95": -0.00014463969166799998,
+              "mean_difference": -0.0001283560626452471,
+              "upper_95": -0.00011288590884723228
+            },
+            "event_driven_minus_serverless": {
+              "lower_95": -0.0003222541144277459,
+              "mean_difference": -0.0003058408733995618,
+              "upper_95": -0.000288557581683091
+            },
+            "hybrid_minus_microservices": {
+              "lower_95": 8.139975941013128e-05,
+              "mean_difference": 9.850738031389524e-05,
+              "upper_95": 0.00011763016322381457
+            },
+            "hybrid_minus_serverless": {
+              "lower_95": -9.592847009611033e-05,
+              "mean_difference": -7.897743044041946e-05,
+              "upper_95": -5.9579404771514456e-05
+            },
+            "microservices_minus_serverless": {
+              "lower_95": -0.000194416325402069,
+              "mean_difference": -0.0001774848107543147,
+              "upper_95": -0.0001603779926533482
+            }
+          },
+          "selected_model": "random_forest"
+        },
+        "unhealthy": {
+          "candidate_risk_profile_bootstrap": {
+            "event_driven": {
+              "lower_95": 0.5075424621071407,
+              "mean": 0.5106169679519585,
+              "upper_95": 0.5137629983672861
+            },
+            "hybrid": {
+              "lower_95": 0.712693162255182,
+              "mean": 0.71514212134638,
+              "upper_95": 0.7176682730275575
+            },
+            "microservices": {
+              "lower_95": 0.6444721000208018,
+              "mean": 0.6472442005270137,
+              "upper_95": 0.6500998330825226
+            },
+            "serverless": {
+              "lower_95": 0.578378029359775,
+              "mean": 0.582328081675569,
+              "upper_95": 0.5864466423949114
+            }
+          },
+          "interpretation": "Exploratory conditional association estimates on a validation reference workload distribution; intervals reflect profile sampling only, not model or generator uncertainty. This is not a causal/future prediction or a finalized recommendation.",
+          "ordering_by_validation_profile_mean": [
+            "event_driven",
+            "serverless",
+            "microservices",
+            "hybrid"
+          ],
+          "paired_candidate_differences": {
+            "event_driven_minus_hybrid": {
+              "lower_95": -0.20525129515421647,
+              "mean_difference": -0.20452515339442146,
+              "upper_95": -0.20378479225751106
+            },
+            "event_driven_minus_microservices": {
+              "lower_95": -0.13703539293995043,
+              "mean_difference": -0.13662723257505516,
+              "upper_95": -0.13618885519095486
+            },
+            "event_driven_minus_serverless": {
+              "lower_95": -0.07272152991175068,
+              "mean_difference": -0.0717111137236105,
+              "upper_95": -0.07073748867804025
+            },
+            "hybrid_minus_microservices": {
+              "lower_95": 0.06748414401131678,
+              "mean_difference": 0.0678979208193663,
+              "upper_95": 0.06828527106784707
+            },
+            "hybrid_minus_serverless": {
+              "lower_95": 0.13115305557108223,
+              "mean_difference": 0.13281403967081096,
+              "upper_95": 0.13441563305334697
+            },
+            "microservices_minus_serverless": {
+              "lower_95": 0.06365384643297332,
+              "mean_difference": 0.06491611885144466,
+              "upper_95": 0.06614901043948404
+            }
+          },
+          "selected_model": "logistic_interactions"
+        }
+      },
+      "training_intervals": {
+        "avg_payload_kb": [
+          9.464,
+          142.322
+        ],
+        "peak_traffic_multiplier": [
+          1.15,
+          3.84
+        ],
+        "read_write_ratio": [
+          0.43,
+          0.92
+        ],
+        "requests_per_second": [
+          47.841,
+          454.63499999999993
+        ]
+      },
+      "training_support_counts": {
+        "event_driven": {
+          "n": 5357,
+          "severe_events": 26,
+          "unhealthy_events": 2746
+        },
+        "hybrid": {
+          "n": 5288,
+          "severe_events": 36,
+          "unhealthy_events": 3776
+        },
+        "microservices": {
+          "n": 5102,
+          "severe_events": 26,
+          "unhealthy_events": 3264
+        },
+        "serverless": {
+          "n": 5209,
+          "severe_events": 37,
+          "unhealthy_events": 2998
+        }
+      },
+      "validation_reference_profiles": 6996
+    }
+  },
+  "rows": {
+    "test_used": 0,
+    "train": 95897,
+    "validation": 31961
+  },
+  "selection": {},
+  "split_assignment_sha256": "d418db71f6ab3c0177a4102cc7f270d1388cffd24e22e4fd23d9827a737a7364",
+  "test_status": "Untouched; no test predictions or metrics computed.",
+  "training_population": "Non-monolith architectures, services >=5, train/validation only.",
+  "versions": {
+    "matplotlib": "3.11.2",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "python": "3.13.6",
+    "scikit_learn": "1.10.0",
+    "scipy": "1.18.1"
+  }
+}

@@ -1,0 +1,2793 @@
+{
+  "analysis_plan_sha256": "ca4c44de9864a4c8772fba0f48b4dd1def60f5f77927b4b6348813b0527a5c35",
+  "cutpoints_num_services": {
+    "event_driven": [
+      18.0,
+      32.0,
+      46.0
+    ],
+    "hybrid": [
+      18.0,
+      32.0,
+      46.0
+    ],
+    "microservices": [
+      18.0,
+      32.0,
+      46.0
+    ],
+    "monolith": [
+      2.0,
+      3.0
+    ],
+    "serverless": [
+      18.0,
+      32.0,
+      46.0
+    ]
+  },
+  "dataset_sha256": "5e49baed7ed8110fde29b188b0d8038d13e798731e52239dc0480613b0d59992",
+  "models": {
+    "event_driven": {
+      "severe": {
+        "candidates": {
+          "workload_only": {
+            "average_precision": 0.005961277802300586,
+            "brier_score": 0.005470316627598383,
+            "roc_auc": 0.4732706019470726,
+            "train_prevalence": 0.005499770842881547,
+            "validation_prevalence_baseline": 0.0055
+          },
+          "workload_plus_structure": {
+            "average_precision": 0.0058400200498997966,
+            "brier_score": 0.005471196668589909,
+            "roc_auc": 0.47960944284473694,
+            "train_prevalence": 0.005499770842881547,
+            "validation_prevalence_baseline": 0.0055
+          }
+        },
+        "raw_validation_groups": {
+          "database_group": {
+            "multiple": {
+              "events": 18,
+              "n": 2859,
+              "rate": 0.0062959076600209865,
+              "wilson_95": [
+                0.0039862156056917186,
+                0.009930537869405094
+              ]
+            },
+            "one": {
+              "events": 26,
+              "n": 5141,
+              "rate": 0.0050573818323283405,
+              "wilson_95": [
+                0.003453708619532544,
+                0.007400164967758552
+              ]
+            }
+          },
+          "service_bin": {
+            "Q1": {
+              "events": 9,
+              "n": 1985,
+              "rate": 0.004534005037783375,
+              "wilson_95": [
+                0.0023871978194165812,
+                0.00859480314593199
+              ]
+            },
+            "Q2": {
+              "events": 7,
+              "n": 2034,
+              "rate": 0.00344149459193707,
+              "wilson_95": [
+                0.0016680579769699478,
+                0.0070870189910975465
+              ]
+            },
+            "Q3": {
+              "events": 14,
+              "n": 2080,
+              "rate": 0.006730769230769231,
+              "wilson_95": [
+                0.004013630490122589,
+                0.01126654290594475
+              ]
+            },
+            "Q4": {
+              "events": 14,
+              "n": 1901,
+              "rate": 0.007364544976328248,
+              "wilson_95": [
+                0.004391979763684904,
+                0.012324087955886617
+              ]
+            }
+          }
+        },
+        "structural_incremental_brier": -8.800409915261237e-07,
+        "train_positive": 132,
+        "validation_n": 8000,
+        "validation_positive": 44,
+        "validation_prevalence": 0.0055
+      },
+      "unhealthy": {
+        "candidates": {
+          "workload_only": {
+            "average_precision": 0.6992604019578468,
+            "brier_score": 0.22556946049804105,
+            "roc_auc": 0.6770798963978945,
+            "train_prevalence": 0.5196450147910504,
+            "validation_prevalence_baseline": 0.519625
+          },
+          "workload_plus_structure": {
+            "average_precision": 0.6988749140252919,
+            "brier_score": 0.22567270434206635,
+            "roc_auc": 0.6766944901554901,
+            "train_prevalence": 0.5196450147910504,
+            "validation_prevalence_baseline": 0.519625
+          }
+        },
+        "raw_validation_groups": {
+          "database_group": {
+            "multiple": {
+              "events": 1441,
+              "n": 2859,
+              "rate": 0.5040223854494579,
+              "wilson_95": [
+                0.4857020518218175,
+                0.5223319243276948
+              ]
+            },
+            "one": {
+              "events": 2716,
+              "n": 5141,
+              "rate": 0.5283018867924528,
+              "wilson_95": [
+                0.5146400828952378,
+                0.541921426789592
+              ]
+            }
+          },
+          "service_bin": {
+            "Q1": {
+              "events": 1073,
+              "n": 1985,
+              "rate": 0.5405541561712847,
+              "wilson_95": [
+                0.5185736349222932,
+                0.5623780162442441
+              ]
+            },
+            "Q2": {
+              "events": 1034,
+              "n": 2034,
+              "rate": 0.5083579154375615,
+              "wilson_95": [
+                0.48663653354998454,
+                0.5300477869366917
+              ]
+            },
+            "Q3": {
+              "events": 1058,
+              "n": 2080,
+              "rate": 0.5086538461538461,
+              "wilson_95": [
+                0.4871733910273486,
+                0.5301023954042994
+              ]
+            },
+            "Q4": {
+              "events": 992,
+              "n": 1901,
+              "rate": 0.5218306154655444,
+              "wilson_95": [
+                0.49935421948660147,
+                0.5442189606411484
+              ]
+            }
+          }
+        },
+        "structural_incremental_brier": -0.00010324384402529696,
+        "train_positive": 12472,
+        "validation_n": 8000,
+        "validation_positive": 4157,
+        "validation_prevalence": 0.519625
+      }
+    },
+    "hybrid": {
+      "severe": {
+        "candidates": {
+          "workload_only": {
+            "average_precision": 0.007381072572890451,
+            "brier_score": 0.005801518410688257,
+            "roc_auc": 0.5557291625147145,
+            "train_prevalence": 0.005917159763313609,
+            "validation_prevalence_baseline": 0.005835609634963993
+          },
+          "workload_plus_structure": {
+            "average_precision": 0.006255560772880805,
+            "brier_score": 0.0058025039947562475,
+            "roc_auc": 0.4328048064326693,
+            "train_prevalence": 0.005917159763313609,
+            "validation_prevalence_baseline": 0.005835609634963993
+          }
+        },
+        "raw_validation_groups": {
+          "database_group": {
+            "multiple": {
+              "events": 22,
+              "n": 2890,
+              "rate": 0.007612456747404845,
+              "wilson_95": [
+                0.005032580070287597,
+                0.011499582973706735
+              ]
+            },
+            "one": {
+              "events": 25,
+              "n": 5164,
+              "rate": 0.004841208365608056,
+              "wilson_95": [
+                0.0032814011694041034,
+                0.007137157381535034
+              ]
+            }
+          },
+          "service_bin": {
+            "Q1": {
+              "events": 6,
+              "n": 1962,
+              "rate": 0.0030581039755351682,
+              "wilson_95": [
+                0.001402287008873529,
+                0.00665607331800522
+              ]
+            },
+            "Q2": {
+              "events": 12,
+              "n": 2061,
+              "rate": 0.005822416302765648,
+              "wilson_95": [
+                0.003333817585294641,
+                0.010149764266357733
+              ]
+            },
+            "Q3": {
+              "events": 13,
+              "n": 2063,
+              "rate": 0.006301502666020358,
+              "wilson_95": [
+                0.0036863599943029756,
+                0.010751834427111995
+              ]
+            },
+            "Q4": {
+              "events": 16,
+              "n": 1968,
+              "rate": 0.008130081300813009,
+              "wilson_95": [
+                0.005010560231329352,
+                0.013166083058304058
+              ]
+            }
+          }
+        },
+        "structural_incremental_brier": -9.85584067990375e-07,
+        "train_positive": 143,
+        "validation_n": 8054,
+        "validation_positive": 47,
+        "validation_prevalence": 0.005835609634963993
+      },
+      "unhealthy": {
+        "candidates": {
+          "workload_only": {
+            "average_precision": 0.8430746747510824,
+            "brier_score": 0.18491808550648778,
+            "roc_auc": 0.6795584620226671,
+            "train_prevalence": 0.7227624446559358,
+            "validation_prevalence_baseline": 0.7227464613856469
+          },
+          "workload_plus_structure": {
+            "average_precision": 0.8428534000575689,
+            "brier_score": 0.18493020447899927,
+            "roc_auc": 0.6793612053521182,
+            "train_prevalence": 0.7227624446559358,
+            "validation_prevalence_baseline": 0.7227464613856469
+          }
+        },
+        "raw_validation_groups": {
+          "database_group": {
+            "multiple": {
+              "events": 2124,
+              "n": 2890,
+              "rate": 0.7349480968858132,
+              "wilson_95": [
+                0.7185525043131007,
+                0.7507199210510089
+              ]
+            },
+            "one": {
+              "events": 3697,
+              "n": 5164,
+              "rate": 0.7159178931061193,
+              "wilson_95": [
+                0.7034608211854774,
+                0.7280539645852317
+              ]
+            }
+          },
+          "service_bin": {
+            "Q1": {
+              "events": 1400,
+              "n": 1962,
+              "rate": 0.7135575942915392,
+              "wilson_95": [
+                0.6931507921034844,
+                0.7331297689457851
+              ]
+            },
+            "Q2": {
+              "events": 1481,
+              "n": 2061,
+              "rate": 0.7185832120329937,
+              "wilson_95": [
+                0.6987760222945456,
+                0.7375770914765203
+              ]
+            },
+            "Q3": {
+              "events": 1502,
+              "n": 2063,
+              "rate": 0.7280659234125061,
+              "wilson_95": [
+                0.7084545684748721,
+                0.7468295056780238
+              ]
+            },
+            "Q4": {
+              "events": 1438,
+              "n": 1968,
+              "rate": 0.7306910569105691,
+              "wilson_95": [
+                0.7106568516461302,
+                0.7498264168936493
+              ]
+            }
+          }
+        },
+        "structural_incremental_brier": -1.2118972511493409e-05,
+        "train_positive": 17467,
+        "validation_n": 8054,
+        "validation_positive": 5821,
+        "validation_prevalence": 0.7227464613856469
+      }
+    },
+    "microservices": {
+      "severe": {
+        "candidates": {
+          "workload_only": {
+            "average_precision": 0.006298489528651909,
+            "brier_score": 0.005924354159122598,
+            "roc_auc": 0.5336275523636591,
+            "train_prevalence": 0.0060016906170752326,
+            "validation_prevalence_baseline": 0.005959928988080142
+          },
+          "workload_plus_structure": {
+            "average_precision": 0.006534129197402979,
+            "brier_score": 0.005924301582999547,
+            "roc_auc": 0.5256668105191447,
+            "train_prevalence": 0.0060016906170752326,
+            "validation_prevalence_baseline": 0.005959928988080142
+          }
+        },
+        "raw_validation_groups": {
+          "database_group": {
+            "multiple": {
+              "events": 16,
+              "n": 2774,
+              "rate": 0.005767844268204758,
+              "wilson_95": [
+                0.0035534810393797176,
+                0.009349148341027857
+              ]
+            },
+            "one": {
+              "events": 31,
+              "n": 5112,
+              "rate": 0.006064162754303599,
+              "wilson_95": [
+                0.004275543436443307,
+                0.008594569789440735
+              ]
+            }
+          },
+          "service_bin": {
+            "Q1": {
+              "events": 8,
+              "n": 1993,
+              "rate": 0.004014049172102358,
+              "wilson_95": [
+                0.0020353751588034533,
+                0.007901046550114893
+              ]
+            },
+            "Q2": {
+              "events": 21,
+              "n": 2040,
+              "rate": 0.010294117647058823,
+              "wilson_95": [
+                0.0067428357286526625,
+                0.015686232153718636
+              ]
+            },
+            "Q3": {
+              "events": 10,
+              "n": 1972,
+              "rate": 0.005070993914807302,
+              "wilson_95": [
+                0.0027568072861467426,
+                0.009309676446269823
+              ]
+            },
+            "Q4": {
+              "events": 8,
+              "n": 1881,
+              "rate": 0.004253056884635832,
+              "wilson_95": [
+                0.0021566528133512906,
+                0.008370205415408444
+              ]
+            }
+          }
+        },
+        "structural_incremental_brier": 5.257612305069326e-08,
+        "train_positive": 142,
+        "validation_n": 7886,
+        "validation_positive": 47,
+        "validation_prevalence": 0.005959928988080142
+      },
+      "unhealthy": {
+        "candidates": {
+          "workload_only": {
+            "average_precision": 0.7914471807384216,
+            "brier_score": 0.20977894951851522,
+            "roc_auc": 0.6657243229432805,
+            "train_prevalence": 0.6530431107354184,
+            "validation_prevalence_baseline": 0.6530560486938879
+          },
+          "workload_plus_structure": {
+            "average_precision": 0.7913665442374449,
+            "brier_score": 0.20981877221481443,
+            "roc_auc": 0.6654456935218305,
+            "train_prevalence": 0.6530431107354184,
+            "validation_prevalence_baseline": 0.6530560486938879
+          }
+        },
+        "raw_validation_groups": {
+          "database_group": {
+            "multiple": {
+              "events": 1818,
+              "n": 2774,
+              "rate": 0.6553713049747657,
+              "wilson_95": [
+                0.6374819939362525,
+                0.6728308920863911
+              ]
+            },
+            "one": {
+              "events": 3332,
+              "n": 5112,
+              "rate": 0.6517996870109546,
+              "wilson_95": [
+                0.6386306748657019,
+                0.6647407279607195
+              ]
+            }
+          },
+          "service_bin": {
+            "Q1": {
+              "events": 1291,
+              "n": 1993,
+              "rate": 0.647767185148018,
+              "wilson_95": [
+                0.6265301837877273,
+                0.668435647073905
+              ]
+            },
+            "Q2": {
+              "events": 1339,
+              "n": 2040,
+              "rate": 0.6563725490196078,
+              "wilson_95": [
+                0.6354871481297006,
+                0.676670136500453
+              ]
+            },
+            "Q3": {
+              "events": 1270,
+              "n": 1972,
+              "rate": 0.6440162271805274,
+              "wilson_95": [
+                0.6226220720925,
+                0.6648503855099526
+              ]
+            },
+            "Q4": {
+              "events": 1250,
+              "n": 1881,
+              "rate": 0.6645401382243488,
+              "wilson_95": [
+                0.6428868485341452,
+                0.685522735785639
+              ]
+            }
+          }
+        },
+        "structural_incremental_brier": -3.982269629920765e-05,
+        "train_positive": 15451,
+        "validation_n": 7886,
+        "validation_positive": 5150,
+        "validation_prevalence": 0.6530560486938879
+      }
+    },
+    "monolith": {
+      "severe": {
+        "candidates": {
+          "workload_only": {
+            "average_precision": 0.006152229849415526,
+            "brier_score": 0.006312066287752889,
+            "roc_auc": 0.48360033322766377,
+            "train_prevalence": 0.006433403893247001,
+            "validation_prevalence_baseline": 0.006351183063511831
+          },
+          "workload_plus_structure": {
+            "average_precision": 0.00600663688112175,
+            "brier_score": 0.006312882219210139,
+            "roc_auc": 0.46770075369413344,
+            "train_prevalence": 0.006433403893247001,
+            "validation_prevalence_baseline": 0.006351183063511831
+          }
+        },
+        "raw_validation_groups": {
+          "database_group": {
+            "one": {
+              "events": 51,
+              "n": 8030,
+              "rate": 0.006351183063511831,
+              "wilson_95": [
+                0.004834140738507672,
+                0.008340311279646895
+              ]
+            }
+          },
+          "service_bin": {
+            "Q1": {
+              "events": 25,
+              "n": 4056,
+              "rate": 0.00616370808678501,
+              "wilson_95": [
+                0.004178522051381318,
+                0.009083438881530096
+              ]
+            },
+            "Q2": {
+              "events": 10,
+              "n": 2029,
+              "rate": 0.0049285362247412515,
+              "wilson_95": [
+                0.0026792996831932737,
+                0.009048845036230735
+              ]
+            },
+            "Q3": {
+              "events": 16,
+              "n": 1945,
+              "rate": 0.008226221079691516,
+              "wilson_95": [
+                0.005069882830841232,
+                0.013321279086651495
+              ]
+            }
+          }
+        },
+        "structural_incremental_brier": -8.159314572502366e-07,
+        "train_positive": 155,
+        "validation_n": 8030,
+        "validation_positive": 51,
+        "validation_prevalence": 0.006351183063511831
+      },
+      "unhealthy": {
+        "candidates": {
+          "workload_only": {
+            "average_precision": 0.42852995240172387,
+            "brier_score": 0.09534013775206952,
+            "roc_auc": 0.7743179656066024,
+            "train_prevalence": 0.13198854439048685,
+            "validation_prevalence_baseline": 0.1318804483188045
+          },
+          "workload_plus_structure": {
+            "average_precision": 0.42829664019631686,
+            "brier_score": 0.09536244854417687,
+            "roc_auc": 0.7741094936814313,
+            "train_prevalence": 0.13198854439048685,
+            "validation_prevalence_baseline": 0.1318804483188045
+          }
+        },
+        "raw_validation_groups": {
+          "database_group": {
+            "one": {
+              "events": 1059,
+              "n": 8030,
+              "rate": 0.1318804483188045,
+              "wilson_95": [
+                0.12465548701892769,
+                0.1394574494507153
+              ]
+            }
+          },
+          "service_bin": {
+            "Q1": {
+              "events": 543,
+              "n": 4056,
+              "rate": 0.1338757396449704,
+              "wilson_95": [
+                0.12374191120666858,
+                0.1447024282767929
+              ]
+            },
+            "Q2": {
+              "events": 241,
+              "n": 2029,
+              "rate": 0.11877772301626417,
+              "wilson_95": [
+                0.10541575429859698,
+                0.13358048257594207
+              ]
+            },
+            "Q3": {
+              "events": 275,
+              "n": 1945,
+              "rate": 0.14138817480719795,
+              "wilson_95": [
+                0.12660981847567462,
+                0.15758028652950176
+              ]
+            }
+          }
+        },
+        "structural_incremental_brier": -2.2310792107349542e-05,
+        "train_positive": 3180,
+        "validation_n": 8030,
+        "validation_positive": 1059,
+        "validation_prevalence": 0.1318804483188045
+      }
+    },
+    "serverless": {
+      "severe": {
+        "candidates": {
+          "workload_only": {
+            "average_precision": 0.04491457843064658,
+            "brier_score": 0.006910933481690821,
+            "roc_auc": 0.5261726012671055,
+            "train_prevalence": 0.00727076322240226,
+            "validation_prevalence_baseline": 0.007106345842164318
+          },
+          "workload_plus_structure": {
+            "average_precision": 0.04564752646706197,
+            "brier_score": 0.006925089477473245,
+            "roc_auc": 0.5197996246266092,
+            "train_prevalence": 0.00727076322240226,
+            "validation_prevalence_baseline": 0.007106345842164318
+          }
+        },
+        "raw_validation_groups": {
+          "database_group": {
+            "multiple": {
+              "events": 16,
+              "n": 2748,
+              "rate": 0.005822416302765648,
+              "wilson_95": [
+                0.003587130816237875,
+                0.00943740542868593
+              ]
+            },
+            "one": {
+              "events": 41,
+              "n": 5273,
+              "rate": 0.007775459890005689,
+              "wilson_95": [
+                0.005736959713937079,
+                0.0105306237430574
+              ]
+            }
+          },
+          "service_bin": {
+            "Q1": {
+              "events": 17,
+              "n": 2018,
+              "rate": 0.00842418235877106,
+              "wilson_95": [
+                0.005266312454179026,
+                0.013450020943577296
+              ]
+            },
+            "Q2": {
+              "events": 16,
+              "n": 2046,
+              "rate": 0.007820136852394917,
+              "wilson_95": [
+                0.0048193219180571985,
+                0.012665668770595509
+              ]
+            },
+            "Q3": {
+              "events": 17,
+              "n": 2060,
+              "rate": 0.00825242718446602,
+              "wilson_95": [
+                0.005158812441545766,
+                0.01317663607799179
+              ]
+            },
+            "Q4": {
+              "events": 7,
+              "n": 1897,
+              "rate": 0.0036900369003690036,
+              "wilson_95": [
+                0.0017885989025632184,
+                0.007597485737953402
+              ]
+            }
+          }
+        },
+        "structural_incremental_brier": -1.4155995782423603e-05,
+        "train_positive": 175,
+        "validation_n": 8021,
+        "validation_positive": 57,
+        "validation_prevalence": 0.007106345842164318
+      },
+      "unhealthy": {
+        "candidates": {
+          "workload_only": {
+            "average_precision": 0.7820631675801919,
+            "brier_score": 0.2077265039929862,
+            "roc_auc": 0.7191430916024393,
+            "train_prevalence": 0.5922555984876813,
+            "validation_prevalence_baseline": 0.5921954868470266
+          },
+          "workload_plus_structure": {
+            "average_precision": 0.7821276841455395,
+            "brier_score": 0.20768074648134874,
+            "roc_auc": 0.7193034803456209,
+            "train_prevalence": 0.5922555984876813,
+            "validation_prevalence_baseline": 0.5921954868470266
+          }
+        },
+        "raw_validation_groups": {
+          "database_group": {
+            "multiple": {
+              "events": 1639,
+              "n": 2748,
+              "rate": 0.596433770014556,
+              "wilson_95": [
+                0.5779681329138028,
+                0.614630171869036
+              ]
+            },
+            "one": {
+              "events": 3111,
+              "n": 5273,
+              "rate": 0.589986724824578,
+              "wilson_95": [
+                0.5766507417866407,
+                0.6031916899797458
+              ]
+            }
+          },
+          "service_bin": {
+            "Q1": {
+              "events": 1153,
+              "n": 2018,
+              "rate": 0.5713577799801784,
+              "wilson_95": [
+                0.5496504870281637,
+                0.5927939161882912
+              ]
+            },
+            "Q2": {
+              "events": 1215,
+              "n": 2046,
+              "rate": 0.593841642228739,
+              "wilson_95": [
+                0.5724046753718289,
+                0.6149268854899176
+              ]
+            },
+            "Q3": {
+              "events": 1244,
+              "n": 2060,
+              "rate": 0.6038834951456311,
+              "wilson_95": [
+                0.5825884953446453,
+                0.6247917751556696
+              ]
+            },
+            "Q4": {
+              "events": 1138,
+              "n": 1897,
+              "rate": 0.5998945703742752,
+              "wilson_95": [
+                0.5776675814455564,
+                0.6217178003501124
+              ]
+            }
+          }
+        },
+        "structural_incremental_brier": 4.5757511637462e-05,
+        "train_positive": 14255,
+        "validation_n": 8021,
+        "validation_positive": 4750,
+        "validation_prevalence": 0.5921954868470266
+      }
+    }
+  },
+  "risk_profiles": {
+    "event_driven": {
+      "by_deployment": {
+        "cloud": {
+          "targets": {
+            "severe": {
+              "database_contrast": {
+                "multiple": {
+                  "events": 8,
+                  "n": 1142,
+                  "status": "unsupported"
+                },
+                "one": {
+                  "events": 6,
+                  "n": 882,
+                  "status": "unsupported"
+                }
+              },
+              "interval_note": "Profile-sampling only; not model-fitting uncertainty. Service predictions hold database group at one.",
+              "service_bin_adjusted_risk": {
+                "Q1": {
+                  "events": 5,
+                  "n": 1994,
+                  "status": "unsupported"
+                },
+                "Q2": {
+                  "lower_95": 0.005229772020433722,
+                  "mean": 0.00524576835539229,
+                  "upper_95": 0.00526203963461463
+                },
+                "Q3": {
+                  "events": 6,
+                  "n": 882,
+                  "status": "unsupported"
+                },
+                "Q4": {
+                  "events": 6,
+                  "n": 462,
+                  "status": "unsupported"
+                }
+              }
+            },
+            "unhealthy": {
+              "database_contrast": {
+                "multiple": {
+                  "lower_95": 0.4957295405012419,
+                  "mean": 0.5018912757535543,
+                  "upper_95": 0.508055999892124
+                },
+                "one": {
+                  "lower_95": 0.5007269996870828,
+                  "mean": 0.5068913015405503,
+                  "upper_95": 0.5130590952537534
+                }
+              },
+              "interval_note": "Profile-sampling only; not model-fitting uncertainty. Service predictions hold database group at one.",
+              "service_bin_adjusted_risk": {
+                "Q1": {
+                  "lower_95": 0.5020624853310321,
+                  "mean": 0.5082249819277164,
+                  "upper_95": 0.5143933769288805
+                },
+                "Q2": {
+                  "lower_95": 0.5197464665473975,
+                  "mean": 0.5259005155607028,
+                  "upper_95": 0.5320279000782735
+                },
+                "Q3": {
+                  "lower_95": 0.5007269996870828,
+                  "mean": 0.5068913015405503,
+                  "upper_95": 0.5130590952537534
+                },
+                "Q4": {
+                  "lower_95": 0.5116050895152313,
+                  "mean": 0.5177617103157486,
+                  "upper_95": 0.5239224513325174
+                }
+              }
+            }
+          },
+          "training_common_workload_intervals_across_service_bins": {
+            "avg_payload_kb": [
+              10.544,
+              141.251
+            ],
+            "peak_traffic_multiplier": [
+              1.17,
+              3.83
+            ],
+            "read_write_ratio": [
+              0.43,
+              0.92
+            ],
+            "requests_per_second": [
+              49.243,
+              465.1274999999999
+            ]
+          },
+          "validation_shared_profiles": 1612
+        },
+        "hybrid": {
+          "targets": {
+            "severe": {
+              "database_contrast": {
+                "multiple": {
+                  "events": 7,
+                  "n": 1142,
+                  "status": "unsupported"
+                },
+                "one": {
+                  "events": 7,
+                  "n": 840,
+                  "status": "unsupported"
+                }
+              },
+              "interval_note": "Profile-sampling only; not model-fitting uncertainty. Service predictions hold database group at one.",
+              "service_bin_adjusted_risk": {
+                "Q1": {
+                  "lower_95": 0.004799676031544735,
+                  "mean": 0.004815191441867739,
+                  "upper_95": 0.004830330456696636
+                },
+                "Q2": {
+                  "lower_95": 0.004423784547330719,
+                  "mean": 0.004438090157834992,
+                  "upper_95": 0.004452048711539676
+                },
+                "Q3": {
+                  "events": 7,
+                  "n": 840,
+                  "status": "unsupported"
+                },
+                "Q4": {
+                  "events": 3,
+                  "n": 500,
+                  "status": "unsupported"
+                }
+              }
+            },
+            "unhealthy": {
+              "database_contrast": {
+                "multiple": {
+                  "lower_95": 0.49028336384343557,
+                  "mean": 0.4966555001252877,
+                  "upper_95": 0.5029349796640296
+                },
+                "one": {
+                  "lower_95": 0.4952629118462822,
+                  "mean": 0.5016348002605692,
+                  "upper_95": 0.5079070839275126
+                }
+              },
+              "interval_note": "Profile-sampling only; not model-fitting uncertainty. Service predictions hold database group at one.",
+              "service_bin_adjusted_risk": {
+                "Q1": {
+                  "lower_95": 0.49659153841453396,
+                  "mean": 0.5029631420621326,
+                  "upper_95": 0.5092332912064155
+                },
+                "Q2": {
+                  "lower_95": 0.5142164813039795,
+                  "mean": 0.5205755928276932,
+                  "upper_95": 0.526808935250548
+                },
+                "Q3": {
+                  "lower_95": 0.4952629118462822,
+                  "mean": 0.5016348002605692,
+                  "upper_95": 0.5079070839275126
+                },
+                "Q4": {
+                  "lower_95": 0.5060971697209297,
+                  "mean": 0.5124640493753017,
+                  "upper_95": 0.5187163030552875
+                }
+              }
+            }
+          },
+          "training_common_workload_intervals_across_service_bins": {
+            "avg_payload_kb": [
+              10.643,
+              141.003
+            ],
+            "peak_traffic_multiplier": [
+              1.16,
+              3.85
+            ],
+            "read_write_ratio": [
+              0.43,
+              0.92
+            ],
+            "requests_per_second": [
+              48.1385,
+              465.2799999999999
+            ]
+          },
+          "validation_shared_profiles": 1741
+        },
+        "on_prem": {
+          "targets": {
+            "severe": {
+              "database_contrast": {
+                "multiple": {
+                  "events": 5,
+                  "n": 1218,
+                  "status": "unsupported"
+                },
+                "one": {
+                  "events": 2,
+                  "n": 866,
+                  "status": "unsupported"
+                }
+              },
+              "interval_note": "Profile-sampling only; not model-fitting uncertainty. Service predictions hold database group at one.",
+              "service_bin_adjusted_risk": {
+                "Q1": {
+                  "lower_95": 0.006412381995576546,
+                  "mean": 0.006431893453746761,
+                  "upper_95": 0.006451730172091158
+                },
+                "Q2": {
+                  "lower_95": 0.005910943321887683,
+                  "mean": 0.005928937929100205,
+                  "upper_95": 0.005947232796690771
+                },
+                "Q3": {
+                  "events": 2,
+                  "n": 866,
+                  "status": "unsupported"
+                },
+                "Q4": {
+                  "events": 2,
+                  "n": 535,
+                  "status": "unsupported"
+                }
+              }
+            },
+            "unhealthy": {
+              "database_contrast": {
+                "multiple": {
+                  "lower_95": 0.4927830201797657,
+                  "mean": 0.49865141478343805,
+                  "upper_95": 0.504762922298636
+                },
+                "one": {
+                  "lower_95": 0.4977840698018176,
+                  "mean": 0.5036488522159683,
+                  "upper_95": 0.5097630236443397
+                }
+              },
+              "interval_note": "Profile-sampling only; not model-fitting uncertainty. Service predictions hold database group at one.",
+              "service_bin_adjusted_risk": {
+                "Q1": {
+                  "lower_95": 0.4991183055583926,
+                  "mean": 0.5049819276185623,
+                  "upper_95": 0.5110984700916634
+                },
+                "Q2": {
+                  "lower_95": 0.5168291514075143,
+                  "mean": 0.5226528791214825,
+                  "upper_95": 0.5287727896948908
+                },
+                "Q3": {
+                  "lower_95": 0.4977840698018176,
+                  "mean": 0.5036488522159683,
+                  "upper_95": 0.5097630236443397
+                },
+                "Q4": {
+                  "lower_95": 0.5086624749760221,
+                  "mean": 0.5145153859177038,
+                  "upper_95": 0.5206355507050788
+                }
+              }
+            }
+          },
+          "training_common_workload_intervals_across_service_bins": {
+            "avg_payload_kb": [
+              10.153500000000001,
+              140.40299999999996
+            ],
+            "peak_traffic_multiplier": [
+              1.16,
+              3.83
+            ],
+            "read_write_ratio": [
+              0.43,
+              0.92
+            ],
+            "requests_per_second": [
+              47.786,
+              446.4555
+            ]
+          },
+          "validation_shared_profiles": 1716
+        }
+      },
+      "training_group_support": {
+        "cloud|Q1|one": {
+          "n": 1994,
+          "severe_events": 5,
+          "unhealthy_events": 1048
+        },
+        "cloud|Q2|multiple": {
+          "n": 218,
+          "severe_events": 0,
+          "unhealthy_events": 115
+        },
+        "cloud|Q2|one": {
+          "n": 1899,
+          "severe_events": 11,
+          "unhealthy_events": 1020
+        },
+        "cloud|Q3|multiple": {
+          "n": 1142,
+          "severe_events": 8,
+          "unhealthy_events": 580
+        },
+        "cloud|Q3|one": {
+          "n": 882,
+          "severe_events": 6,
+          "unhealthy_events": 461
+        },
+        "cloud|Q4|multiple": {
+          "n": 1358,
+          "severe_events": 7,
+          "unhealthy_events": 687
+        },
+        "cloud|Q4|one": {
+          "n": 462,
+          "severe_events": 6,
+          "unhealthy_events": 248
+        },
+        "hybrid|Q1|one": {
+          "n": 1970,
+          "severe_events": 15,
+          "unhealthy_events": 1002
+        },
+        "hybrid|Q2|multiple": {
+          "n": 238,
+          "severe_events": 3,
+          "unhealthy_events": 115
+        },
+        "hybrid|Q2|one": {
+          "n": 1857,
+          "severe_events": 11,
+          "unhealthy_events": 987
+        },
+        "hybrid|Q3|multiple": {
+          "n": 1142,
+          "severe_events": 7,
+          "unhealthy_events": 601
+        },
+        "hybrid|Q3|one": {
+          "n": 840,
+          "severe_events": 7,
+          "unhealthy_events": 415
+        },
+        "hybrid|Q4|multiple": {
+          "n": 1410,
+          "severe_events": 5,
+          "unhealthy_events": 715
+        },
+        "hybrid|Q4|one": {
+          "n": 500,
+          "severe_events": 3,
+          "unhealthy_events": 267
+        },
+        "on_prem|Q1|one": {
+          "n": 2054,
+          "severe_events": 12,
+          "unhealthy_events": 1033
+        },
+        "on_prem|Q2|multiple": {
+          "n": 217,
+          "severe_events": 1,
+          "unhealthy_events": 114
+        },
+        "on_prem|Q2|one": {
+          "n": 1842,
+          "severe_events": 10,
+          "unhealthy_events": 996
+        },
+        "on_prem|Q3|multiple": {
+          "n": 1218,
+          "severe_events": 5,
+          "unhealthy_events": 629
+        },
+        "on_prem|Q3|one": {
+          "n": 866,
+          "severe_events": 2,
+          "unhealthy_events": 425
+        },
+        "on_prem|Q4|multiple": {
+          "n": 1357,
+          "severe_events": 6,
+          "unhealthy_events": 716
+        },
+        "on_prem|Q4|one": {
+          "n": 535,
+          "severe_events": 2,
+          "unhealthy_events": 298
+        }
+      }
+    },
+    "hybrid": {
+      "by_deployment": {
+        "cloud": {
+          "targets": {
+            "severe": {
+              "database_contrast": {
+                "multiple": {
+                  "lower_95": 0.0054805794446624945,
+                  "mean": 0.0054869405272184296,
+                  "upper_95": 0.005494229142737251
+                },
+                "one": {
+                  "events": 2,
+                  "n": 862,
+                  "status": "unsupported"
+                }
+              },
+              "interval_note": "Profile-sampling only; not model-fitting uncertainty. Service predictions hold database group at one.",
+              "service_bin_adjusted_risk": {
+                "Q1": {
+                  "lower_95": 0.005858223503902424,
+                  "mean": 0.005865020315845732,
+                  "upper_95": 0.005872808188647074
+                },
+                "Q2": {
+                  "lower_95": 0.005611377932145716,
+                  "mean": 0.005617889969015792,
+                  "upper_95": 0.0056253515475937765
+                },
+                "Q3": {
+                  "events": 2,
+                  "n": 862,
+                  "status": "unsupported"
+                },
+                "Q4": {
+                  "events": 6,
+                  "n": 518,
+                  "status": "unsupported"
+                }
+              }
+            },
+            "unhealthy": {
+              "database_contrast": {
+                "multiple": {
+                  "lower_95": 0.7077911959021345,
+                  "mean": 0.712548422014602,
+                  "upper_95": 0.7175149799544935
+                },
+                "one": {
+                  "lower_95": 0.7139222628422482,
+                  "mean": 0.7186289095838083,
+                  "upper_95": 0.7235420055618338
+                }
+              },
+              "interval_note": "Profile-sampling only; not model-fitting uncertainty. Service predictions hold database group at one.",
+              "service_bin_adjusted_risk": {
+                "Q1": {
+                  "lower_95": 0.7051344842525284,
+                  "mean": 0.7099129889330169,
+                  "upper_95": 0.7149020527281872
+                },
+                "Q2": {
+                  "lower_95": 0.6996874625356969,
+                  "mean": 0.704508488154586,
+                  "upper_95": 0.7095425689368485
+                },
+                "Q3": {
+                  "lower_95": 0.7139222628422482,
+                  "mean": 0.7186289095838083,
+                  "upper_95": 0.7235420055618338
+                },
+                "Q4": {
+                  "lower_95": 0.7187735376914856,
+                  "mean": 0.7234255404529185,
+                  "upper_95": 0.7282949739249843
+                }
+              }
+            }
+          },
+          "training_common_workload_intervals_across_service_bins": {
+            "avg_payload_kb": [
+              9.17,
+              141.10249999999994
+            ],
+            "peak_traffic_multiplier": [
+              1.1455,
+              3.82
+            ],
+            "read_write_ratio": [
+              0.43,
+              0.92
+            ],
+            "requests_per_second": [
+              48.65,
+              420.5464999999998
+            ]
+          },
+          "validation_shared_profiles": 1719
+        },
+        "hybrid": {
+          "targets": {
+            "severe": {
+              "database_contrast": {
+                "multiple": {
+                  "events": 7,
+                  "n": 1182,
+                  "status": "unsupported"
+                },
+                "one": {
+                  "events": 2,
+                  "n": 872,
+                  "status": "unsupported"
+                }
+              },
+              "interval_note": "Profile-sampling only; not model-fitting uncertainty. Service predictions hold database group at one.",
+              "service_bin_adjusted_risk": {
+                "Q1": {
+                  "lower_95": 0.0064829930028527825,
+                  "mean": 0.006491887811369424,
+                  "upper_95": 0.006500167521306483
+                },
+                "Q2": {
+                  "lower_95": 0.006209986311706172,
+                  "mean": 0.006218508920551507,
+                  "upper_95": 0.00622644213260674
+                },
+                "Q3": {
+                  "events": 2,
+                  "n": 872,
+                  "status": "unsupported"
+                },
+                "Q4": {
+                  "events": 0,
+                  "n": 532,
+                  "status": "unsupported"
+                }
+              }
+            },
+            "unhealthy": {
+              "database_contrast": {
+                "multiple": {
+                  "lower_95": 0.7206056266376327,
+                  "mean": 0.7253255556154626,
+                  "upper_95": 0.7301253119685893
+                },
+                "one": {
+                  "lower_95": 0.7265767699478625,
+                  "mean": 0.7312381911594821,
+                  "upper_95": 0.735975368360845
+                }
+              },
+              "interval_note": "Profile-sampling only; not model-fitting uncertainty. Service predictions hold database group at one.",
+              "service_bin_adjusted_risk": {
+                "Q1": {
+                  "lower_95": 0.7180205021843598,
+                  "mean": 0.7227615480839262,
+                  "upper_95": 0.7275880054607993
+                },
+                "Q2": {
+                  "lower_95": 0.7127028314750289,
+                  "mean": 0.717501014024455,
+                  "upper_95": 0.7223812054000384
+                },
+                "Q3": {
+                  "lower_95": 0.7265767699478625,
+                  "mean": 0.7312381911594821,
+                  "upper_95": 0.735975368360845
+                },
+                "Q4": {
+                  "lower_95": 0.7312973890780907,
+                  "mean": 0.7358993979115167,
+                  "upper_95": 0.7405860614508808
+                }
+              }
+            }
+          },
+          "training_common_workload_intervals_across_service_bins": {
+            "avg_payload_kb": [
+              10.4875,
+              142.21
+            ],
+            "peak_traffic_multiplier": [
+              1.16,
+              3.84
+            ],
+            "read_write_ratio": [
+              0.43,
+              0.92
+            ],
+            "requests_per_second": [
+              49.027499999999996,
+              453.6275
+            ]
+          },
+          "validation_shared_profiles": 1719
+        },
+        "on_prem": {
+          "targets": {
+            "severe": {
+              "database_contrast": {
+                "multiple": {
+                  "lower_95": 0.005466088086910053,
+                  "mean": 0.005473581182173447,
+                  "upper_95": 0.005480242628826712
+                },
+                "one": {
+                  "events": 7,
+                  "n": 814,
+                  "status": "unsupported"
+                }
+              },
+              "interval_note": "Profile-sampling only; not model-fitting uncertainty. Service predictions hold database group at one.",
+              "service_bin_adjusted_risk": {
+                "Q1": {
+                  "lower_95": 0.005842739496909323,
+                  "mean": 0.005850745854043049,
+                  "upper_95": 0.005857863684719925
+                },
+                "Q2": {
+                  "lower_95": 0.005596542680508499,
+                  "mean": 0.005604213590618574,
+                  "upper_95": 0.005611033146022019
+                },
+                "Q3": {
+                  "events": 7,
+                  "n": 814,
+                  "status": "unsupported"
+                },
+                "Q4": {
+                  "events": 4,
+                  "n": 549,
+                  "status": "unsupported"
+                }
+              }
+            },
+            "unhealthy": {
+              "database_contrast": {
+                "multiple": {
+                  "lower_95": 0.7129221700477222,
+                  "mean": 0.7178304926505101,
+                  "upper_95": 0.7225516563499532
+                },
+                "one": {
+                  "lower_95": 0.7189975183716705,
+                  "mean": 0.7238433511967423,
+                  "upper_95": 0.7284995188275488
+                }
+              },
+              "interval_note": "Profile-sampling only; not model-fitting uncertainty. Service predictions hold database group at one.",
+              "service_bin_adjusted_risk": {
+                "Q1": {
+                  "lower_95": 0.7102889420985183,
+                  "mean": 0.7152237716317684,
+                  "upper_95": 0.7199726176790163
+                },
+                "Q2": {
+                  "lower_95": 0.7048889220801893,
+                  "mean": 0.7098770158615154,
+                  "upper_95": 0.7146817040192718
+                },
+                "Q3": {
+                  "lower_95": 0.7189975183716705,
+                  "mean": 0.7238433511967423,
+                  "upper_95": 0.7284995188275488
+                },
+                "Q4": {
+                  "lower_95": 0.7237895339110779,
+                  "mean": 0.7285852696389787,
+                  "upper_95": 0.7331890574457114
+                }
+              }
+            }
+          },
+          "training_common_workload_intervals_across_service_bins": {
+            "avg_payload_kb": [
+              9.8275,
+              141.8975
+            ],
+            "peak_traffic_multiplier": [
+              1.15,
+              3.83
+            ],
+            "read_write_ratio": [
+              0.43,
+              0.92
+            ],
+            "requests_per_second": [
+              48.175,
+              433.8825
+            ]
+          },
+          "validation_shared_profiles": 1736
+        }
+      },
+      "training_group_support": {
+        "cloud|Q1|one": {
+          "n": 2024,
+          "severe_events": 13,
+          "unhealthy_events": 1426
+        },
+        "cloud|Q2|multiple": {
+          "n": 224,
+          "severe_events": 2,
+          "unhealthy_events": 156
+        },
+        "cloud|Q2|one": {
+          "n": 1828,
+          "severe_events": 12,
+          "unhealthy_events": 1315
+        },
+        "cloud|Q3|multiple": {
+          "n": 1180,
+          "severe_events": 10,
+          "unhealthy_events": 829
+        },
+        "cloud|Q3|one": {
+          "n": 862,
+          "severe_events": 2,
+          "unhealthy_events": 629
+        },
+        "cloud|Q4|multiple": {
+          "n": 1383,
+          "severe_events": 7,
+          "unhealthy_events": 1013
+        },
+        "cloud|Q4|one": {
+          "n": 518,
+          "severe_events": 6,
+          "unhealthy_events": 380
+        },
+        "hybrid|Q1|one": {
+          "n": 2057,
+          "severe_events": 10,
+          "unhealthy_events": 1512
+        },
+        "hybrid|Q2|multiple": {
+          "n": 240,
+          "severe_events": 0,
+          "unhealthy_events": 160
+        },
+        "hybrid|Q2|one": {
+          "n": 1826,
+          "severe_events": 12,
+          "unhealthy_events": 1314
+        },
+        "hybrid|Q3|multiple": {
+          "n": 1182,
+          "severe_events": 7,
+          "unhealthy_events": 863
+        },
+        "hybrid|Q3|one": {
+          "n": 872,
+          "severe_events": 2,
+          "unhealthy_events": 655
+        },
+        "hybrid|Q4|multiple": {
+          "n": 1344,
+          "severe_events": 7,
+          "unhealthy_events": 982
+        },
+        "hybrid|Q4|one": {
+          "n": 532,
+          "severe_events": 0,
+          "unhealthy_events": 386
+        },
+        "on_prem|Q1|one": {
+          "n": 2041,
+          "severe_events": 10,
+          "unhealthy_events": 1474
+        },
+        "on_prem|Q2|multiple": {
+          "n": 220,
+          "severe_events": 1,
+          "unhealthy_events": 158
+        },
+        "on_prem|Q2|one": {
+          "n": 1852,
+          "severe_events": 12,
+          "unhealthy_events": 1337
+        },
+        "on_prem|Q3|multiple": {
+          "n": 1212,
+          "severe_events": 10,
+          "unhealthy_events": 882
+        },
+        "on_prem|Q3|one": {
+          "n": 814,
+          "severe_events": 7,
+          "unhealthy_events": 577
+        },
+        "on_prem|Q4|multiple": {
+          "n": 1407,
+          "severe_events": 9,
+          "unhealthy_events": 1021
+        },
+        "on_prem|Q4|one": {
+          "n": 549,
+          "severe_events": 4,
+          "unhealthy_events": 398
+        }
+      }
+    },
+    "microservices": {
+      "by_deployment": {
+        "cloud": {
+          "targets": {
+            "severe": {
+              "database_contrast": {
+                "multiple": {
+                  "events": 5,
+                  "n": 1190,
+                  "status": "unsupported"
+                },
+                "one": {
+                  "events": 6,
+                  "n": 866,
+                  "status": "unsupported"
+                }
+              },
+              "interval_note": "Profile-sampling only; not model-fitting uncertainty. Service predictions hold database group at one.",
+              "service_bin_adjusted_risk": {
+                "Q1": {
+                  "lower_95": 0.006050639324495859,
+                  "mean": 0.006052815826894938,
+                  "upper_95": 0.006055102643989667
+                },
+                "Q2": {
+                  "lower_95": 0.006079010311435891,
+                  "mean": 0.006081196956766518,
+                  "upper_95": 0.006083494431090912
+                },
+                "Q3": {
+                  "events": 6,
+                  "n": 866,
+                  "status": "unsupported"
+                },
+                "Q4": {
+                  "events": 4,
+                  "n": 504,
+                  "status": "unsupported"
+                }
+              }
+            },
+            "unhealthy": {
+              "database_contrast": {
+                "multiple": {
+                  "lower_95": 0.6491699718013584,
+                  "mean": 0.6547275139625242,
+                  "upper_95": 0.6604410601613077
+                },
+                "one": {
+                  "lower_95": 0.6408515493178889,
+                  "mean": 0.6464711017905905,
+                  "upper_95": 0.6522636956050014
+                }
+              },
+              "interval_note": "Profile-sampling only; not model-fitting uncertainty. Service predictions hold database group at one.",
+              "service_bin_adjusted_risk": {
+                "Q1": {
+                  "lower_95": 0.6379401448257338,
+                  "mean": 0.6435836063990653,
+                  "upper_95": 0.6494039105337972
+                },
+                "Q2": {
+                  "lower_95": 0.6463379059889891,
+                  "mean": 0.6519114291949439,
+                  "upper_95": 0.6576506938543133
+                },
+                "Q3": {
+                  "lower_95": 0.6408515493178889,
+                  "mean": 0.6464711017905905,
+                  "upper_95": 0.6522636956050014
+                },
+                "Q4": {
+                  "lower_95": 0.6344573821659188,
+                  "mean": 0.6401289467591792,
+                  "upper_95": 0.6459818590564466
+                }
+              }
+            }
+          },
+          "training_common_workload_intervals_across_service_bins": {
+            "avg_payload_kb": [
+              10.036500000000002,
+              141.42899999999997
+            ],
+            "peak_traffic_multiplier": [
+              1.1624999999999999,
+              3.84
+            ],
+            "read_write_ratio": [
+              0.43,
+              0.92
+            ],
+            "requests_per_second": [
+              48.7425,
+              446.96799999999996
+            ]
+          },
+          "validation_shared_profiles": 1645
+        },
+        "hybrid": {
+          "targets": {
+            "severe": {
+              "database_contrast": {
+                "multiple": {
+                  "events": 5,
+                  "n": 1141,
+                  "status": "unsupported"
+                },
+                "one": {
+                  "events": 2,
+                  "n": 877,
+                  "status": "unsupported"
+                }
+              },
+              "interval_note": "Profile-sampling only; not model-fitting uncertainty. Service predictions hold database group at one.",
+              "service_bin_adjusted_risk": {
+                "Q1": {
+                  "lower_95": 0.005983645478154177,
+                  "mean": 0.005985936353718976,
+                  "upper_95": 0.00598811144471492
+                },
+                "Q2": {
+                  "lower_95": 0.006011704236364064,
+                  "mean": 0.0060140057889702765,
+                  "upper_95": 0.006016191017804277
+                },
+                "Q3": {
+                  "events": 2,
+                  "n": 877,
+                  "status": "unsupported"
+                },
+                "Q4": {
+                  "events": 3,
+                  "n": 499,
+                  "status": "unsupported"
+                }
+              }
+            },
+            "unhealthy": {
+              "database_contrast": {
+                "multiple": {
+                  "lower_95": 0.6483486748380006,
+                  "mean": 0.6536074457123525,
+                  "upper_95": 0.6588365080681814
+                },
+                "one": {
+                  "lower_95": 0.6400007278102384,
+                  "mean": 0.6453176511985677,
+                  "upper_95": 0.6505976549604616
+                }
+              },
+              "interval_note": "Profile-sampling only; not model-fitting uncertainty. Service predictions hold database group at one.",
+              "service_bin_adjusted_risk": {
+                "Q1": {
+                  "lower_95": 0.6370758178177162,
+                  "mean": 0.6424185251052933,
+                  "upper_95": 0.6477179400815273
+                },
+                "Q2": {
+                  "lower_95": 0.6455010296252368,
+                  "mean": 0.6507799553952128,
+                  "upper_95": 0.6560234946098182
+                },
+                "Q3": {
+                  "lower_95": 0.6400007278102384,
+                  "mean": 0.6453176511985677,
+                  "upper_95": 0.6505976549604616
+                },
+                "Q4": {
+                  "lower_95": 0.6335725033533272,
+                  "mean": 0.6389499837727279,
+                  "upper_95": 0.6442720920355303
+                }
+              }
+            }
+          },
+          "training_common_workload_intervals_across_service_bins": {
+            "avg_payload_kb": [
+              11.1355,
+              141.8775
+            ],
+            "peak_traffic_multiplier": [
+              1.16,
+              3.83
+            ],
+            "read_write_ratio": [
+              0.43,
+              0.92
+            ],
+            "requests_per_second": [
+              48.329,
+              458.70849999999984
+            ]
+          },
+          "validation_shared_profiles": 1673
+        },
+        "on_prem": {
+          "targets": {
+            "severe": {
+              "database_contrast": {
+                "multiple": {
+                  "events": 8,
+                  "n": 1208,
+                  "status": "unsupported"
+                },
+                "one": {
+                  "events": 2,
+                  "n": 789,
+                  "status": "unsupported"
+                }
+              },
+              "interval_note": "Profile-sampling only; not model-fitting uncertainty. Service predictions hold database group at one.",
+              "service_bin_adjusted_risk": {
+                "Q1": {
+                  "events": 8,
+                  "n": 2019,
+                  "status": "unsupported"
+                },
+                "Q2": {
+                  "lower_95": 0.006050853508900131,
+                  "mean": 0.006053015445175921,
+                  "upper_95": 0.006055178992621611
+                },
+                "Q3": {
+                  "events": 2,
+                  "n": 789,
+                  "status": "unsupported"
+                },
+                "Q4": {
+                  "events": 5,
+                  "n": 509,
+                  "status": "unsupported"
+                }
+              }
+            },
+            "unhealthy": {
+              "database_contrast": {
+                "multiple": {
+                  "lower_95": 0.6461437968849798,
+                  "mean": 0.6518343083507733,
+                  "upper_95": 0.6573253390469869
+                },
+                "one": {
+                  "lower_95": 0.6378019976909158,
+                  "mean": 0.6435247866022747,
+                  "upper_95": 0.6490841006684559
+                }
+              },
+              "interval_note": "Profile-sampling only; not model-fitting uncertainty. Service predictions hold database group at one.",
+              "service_bin_adjusted_risk": {
+                "Q1": {
+                  "lower_95": 0.6348893274588943,
+                  "mean": 0.6406190159286197,
+                  "upper_95": 0.6462013463368437
+                },
+                "Q2": {
+                  "lower_95": 0.6432927499238094,
+                  "mean": 0.648999968295987,
+                  "upper_95": 0.6545147024468808
+                },
+                "Q3": {
+                  "lower_95": 0.6378019976909158,
+                  "mean": 0.6435247866022747,
+                  "upper_95": 0.6490841006684559
+                },
+                "Q4": {
+                  "lower_95": 0.6314054494722287,
+                  "mean": 0.6371426982368832,
+                  "upper_95": 0.6427520115337442
+                }
+              }
+            }
+          },
+          "training_common_workload_intervals_across_service_bins": {
+            "avg_payload_kb": [
+              10.028,
+              142.11999999999998
+            ],
+            "peak_traffic_multiplier": [
+              1.159,
+              3.84
+            ],
+            "read_write_ratio": [
+              0.43,
+              0.91
+            ],
+            "requests_per_second": [
+              49.916000000000004,
+              445.734
+            ]
+          },
+          "validation_shared_profiles": 1686
+        }
+      },
+      "training_group_support": {
+        "cloud|Q1|one": {
+          "n": 2027,
+          "severe_events": 17,
+          "unhealthy_events": 1332
+        },
+        "cloud|Q2|multiple": {
+          "n": 229,
+          "severe_events": 4,
+          "unhealthy_events": 147
+        },
+        "cloud|Q2|one": {
+          "n": 1789,
+          "severe_events": 10,
+          "unhealthy_events": 1201
+        },
+        "cloud|Q3|multiple": {
+          "n": 1190,
+          "severe_events": 5,
+          "unhealthy_events": 771
+        },
+        "cloud|Q3|one": {
+          "n": 866,
+          "severe_events": 6,
+          "unhealthy_events": 558
+        },
+        "cloud|Q4|multiple": {
+          "n": 1362,
+          "severe_events": 6,
+          "unhealthy_events": 904
+        },
+        "cloud|Q4|one": {
+          "n": 504,
+          "severe_events": 4,
+          "unhealthy_events": 321
+        },
+        "hybrid|Q1|one": {
+          "n": 2015,
+          "severe_events": 14,
+          "unhealthy_events": 1298
+        },
+        "hybrid|Q2|multiple": {
+          "n": 230,
+          "severe_events": 1,
+          "unhealthy_events": 161
+        },
+        "hybrid|Q2|one": {
+          "n": 1760,
+          "severe_events": 10,
+          "unhealthy_events": 1144
+        },
+        "hybrid|Q3|multiple": {
+          "n": 1141,
+          "severe_events": 5,
+          "unhealthy_events": 755
+        },
+        "hybrid|Q3|one": {
+          "n": 877,
+          "severe_events": 2,
+          "unhealthy_events": 560
+        },
+        "hybrid|Q4|multiple": {
+          "n": 1361,
+          "severe_events": 8,
+          "unhealthy_events": 876
+        },
+        "hybrid|Q4|one": {
+          "n": 499,
+          "severe_events": 3,
+          "unhealthy_events": 326
+        },
+        "on_prem|Q1|one": {
+          "n": 2019,
+          "severe_events": 8,
+          "unhealthy_events": 1297
+        },
+        "on_prem|Q2|multiple": {
+          "n": 191,
+          "severe_events": 3,
+          "unhealthy_events": 118
+        },
+        "on_prem|Q2|one": {
+          "n": 1726,
+          "severe_events": 13,
+          "unhealthy_events": 1130
+        },
+        "on_prem|Q3|multiple": {
+          "n": 1208,
+          "severe_events": 8,
+          "unhealthy_events": 810
+        },
+        "on_prem|Q3|one": {
+          "n": 789,
+          "severe_events": 2,
+          "unhealthy_events": 524
+        },
+        "on_prem|Q4|multiple": {
+          "n": 1368,
+          "severe_events": 8,
+          "unhealthy_events": 898
+        },
+        "on_prem|Q4|one": {
+          "n": 509,
+          "severe_events": 5,
+          "unhealthy_events": 320
+        }
+      }
+    },
+    "monolith": {
+      "by_deployment": {
+        "cloud": {
+          "targets": {
+            "severe": {
+              "database_contrast": {
+                "multiple": {
+                  "events": 0,
+                  "n": 0,
+                  "status": "unsupported"
+                },
+                "one": {
+                  "lower_95": 0.007197797427192162,
+                  "mean": 0.007215709234287562,
+                  "upper_95": 0.007234616018321741
+                }
+              },
+              "interval_note": "Profile-sampling only; not model-fitting uncertainty. Service predictions hold database group at one.",
+              "service_bin_adjusted_risk": {
+                "Q1": {
+                  "lower_95": 0.00619482818840584,
+                  "mean": 0.006210259470135187,
+                  "upper_95": 0.006226548167330105
+                },
+                "Q2": {
+                  "lower_95": 0.007197797427192162,
+                  "mean": 0.007215709234287562,
+                  "upper_95": 0.007234616018321741
+                },
+                "Q3": {
+                  "lower_95": 0.00622897873244554,
+                  "mean": 0.006244494556564438,
+                  "upper_95": 0.006260872485798792
+                }
+              }
+            },
+            "unhealthy": {
+              "database_contrast": {
+                "multiple": {
+                  "events": 0,
+                  "n": 0,
+                  "status": "unsupported"
+                },
+                "one": {
+                  "lower_95": 0.10995073518071408,
+                  "mean": 0.1140071917677786,
+                  "upper_95": 0.11819830452991972
+                }
+              },
+              "interval_note": "Profile-sampling only; not model-fitting uncertainty. Service predictions hold database group at one.",
+              "service_bin_adjusted_risk": {
+                "Q1": {
+                  "lower_95": 0.10629775360031922,
+                  "mean": 0.11025417066585326,
+                  "upper_95": 0.11434042232723941
+                },
+                "Q2": {
+                  "lower_95": 0.10995073518071408,
+                  "mean": 0.1140071917677786,
+                  "upper_95": 0.11819830452991972
+                },
+                "Q3": {
+                  "lower_95": 0.10805432126360405,
+                  "mean": 0.11205908987448546,
+                  "upper_95": 0.11619955895152015
+                }
+              }
+            }
+          },
+          "training_common_workload_intervals_across_service_bins": {
+            "avg_payload_kb": [
+              9.21,
+              141.3
+            ],
+            "peak_traffic_multiplier": [
+              1.16,
+              3.83
+            ],
+            "read_write_ratio": [
+              0.43,
+              0.92
+            ],
+            "requests_per_second": [
+              47.73,
+              440.32
+            ]
+          },
+          "validation_shared_profiles": 1714
+        },
+        "hybrid": {
+          "targets": {
+            "severe": {
+              "database_contrast": {
+                "multiple": {
+                  "events": 0,
+                  "n": 0,
+                  "status": "unsupported"
+                },
+                "one": {
+                  "events": 8,
+                  "n": 2058,
+                  "status": "unsupported"
+                }
+              },
+              "interval_note": "Profile-sampling only; not model-fitting uncertainty. Service predictions hold database group at one.",
+              "service_bin_adjusted_risk": {
+                "Q1": {
+                  "lower_95": 0.0053899153310406215,
+                  "mean": 0.0054044856011514755,
+                  "upper_95": 0.0054188948924480075
+                },
+                "Q2": {
+                  "events": 8,
+                  "n": 2058,
+                  "status": "unsupported"
+                },
+                "Q3": {
+                  "lower_95": 0.005419652847285349,
+                  "mean": 0.005434303069958028,
+                  "upper_95": 0.005448791424791662
+                }
+              }
+            },
+            "unhealthy": {
+              "database_contrast": {
+                "multiple": {
+                  "events": 0,
+                  "n": 0,
+                  "status": "unsupported"
+                },
+                "one": {
+                  "lower_95": 0.0970478076056129,
+                  "mean": 0.10072843250928384,
+                  "upper_95": 0.10474893168614878
+                }
+              },
+              "interval_note": "Profile-sampling only; not model-fitting uncertainty. Service predictions hold database group at one.",
+              "service_bin_adjusted_risk": {
+                "Q1": {
+                  "lower_95": 0.09376668319608532,
+                  "mean": 0.09734589333853054,
+                  "upper_95": 0.10126282275600178
+                },
+                "Q2": {
+                  "lower_95": 0.0970478076056129,
+                  "mean": 0.10072843250928384,
+                  "upper_95": 0.10474893168614878
+                },
+                "Q3": {
+                  "lower_95": 0.09534400096295217,
+                  "mean": 0.09897213216670259,
+                  "upper_95": 0.10293905896204472
+                }
+              }
+            }
+          },
+          "training_common_workload_intervals_across_service_bins": {
+            "avg_payload_kb": [
+              9.583,
+              142.44749999999996
+            ],
+            "peak_traffic_multiplier": [
+              1.16,
+              3.85
+            ],
+            "read_write_ratio": [
+              0.43,
+              0.92
+            ],
+            "requests_per_second": [
+              48.303999999999995,
+              447.9054999999996
+            ]
+          },
+          "validation_shared_profiles": 1703
+        },
+        "on_prem": {
+          "targets": {
+            "severe": {
+              "database_contrast": {
+                "multiple": {
+                  "events": 0,
+                  "n": 0,
+                  "status": "unsupported"
+                },
+                "one": {
+                  "lower_95": 0.007965968152220155,
+                  "mean": 0.007986156064357083,
+                  "upper_95": 0.008006528993565153
+                }
+              },
+              "interval_note": "Profile-sampling only; not model-fitting uncertainty. Service predictions hold database group at one.",
+              "service_bin_adjusted_risk": {
+                "Q1": {
+                  "lower_95": 0.006856701573358817,
+                  "mean": 0.006874097399668608,
+                  "upper_95": 0.006891653702422259
+                },
+                "Q2": {
+                  "lower_95": 0.007965968152220155,
+                  "mean": 0.007986156064357083,
+                  "upper_95": 0.008006528993565153
+                },
+                "Q3": {
+                  "lower_95": 0.006894475434002035,
+                  "mean": 0.006911966440850527,
+                  "upper_95": 0.006929618766290421
+                }
+              }
+            },
+            "unhealthy": {
+              "database_contrast": {
+                "multiple": {
+                  "events": 0,
+                  "n": 0,
+                  "status": "unsupported"
+                },
+                "one": {
+                  "lower_95": 0.11025644812317452,
+                  "mean": 0.11440759937446739,
+                  "upper_95": 0.1186138378050908
+                }
+              },
+              "interval_note": "Profile-sampling only; not model-fitting uncertainty. Service predictions hold database group at one.",
+              "service_bin_adjusted_risk": {
+                "Q1": {
+                  "lower_95": 0.10660296485201631,
+                  "mean": 0.11064106874755171,
+                  "upper_95": 0.11474113033075953
+                },
+                "Q2": {
+                  "lower_95": 0.11025644812317452,
+                  "mean": 0.11440759937446739,
+                  "upper_95": 0.1186138378050908
+                },
+                "Q3": {
+                  "lower_95": 0.10835582484361449,
+                  "mean": 0.11245251102738939,
+                  "upper_95": 0.11660387859998346
+                }
+              }
+            }
+          },
+          "training_common_workload_intervals_across_service_bins": {
+            "avg_payload_kb": [
+              10.09,
+              140.26850000000002
+            ],
+            "peak_traffic_multiplier": [
+              1.15,
+              3.82
+            ],
+            "read_write_ratio": [
+              0.43,
+              0.92
+            ],
+            "requests_per_second": [
+              47.887,
+              464.61
+            ]
+          },
+          "validation_shared_profiles": 1767
+        }
+      },
+      "training_group_support": {
+        "cloud|Q1|one": {
+          "n": 3965,
+          "severe_events": 25,
+          "unhealthy_events": 525
+        },
+        "cloud|Q2|one": {
+          "n": 2001,
+          "severe_events": 15,
+          "unhealthy_events": 292
+        },
+        "cloud|Q3|one": {
+          "n": 2001,
+          "severe_events": 11,
+          "unhealthy_events": 270
+        },
+        "hybrid|Q1|one": {
+          "n": 3980,
+          "severe_events": 18,
+          "unhealthy_events": 492
+        },
+        "hybrid|Q2|one": {
+          "n": 2058,
+          "severe_events": 8,
+          "unhealthy_events": 236
+        },
+        "hybrid|Q3|one": {
+          "n": 2035,
+          "severe_events": 11,
+          "unhealthy_events": 269
+        },
+        "on_prem|Q1|one": {
+          "n": 4011,
+          "severe_events": 27,
+          "unhealthy_events": 548
+        },
+        "on_prem|Q2|one": {
+          "n": 2038,
+          "severe_events": 27,
+          "unhealthy_events": 279
+        },
+        "on_prem|Q3|one": {
+          "n": 2004,
+          "severe_events": 13,
+          "unhealthy_events": 269
+        }
+      }
+    },
+    "serverless": {
+      "by_deployment": {
+        "cloud": {
+          "targets": {
+            "severe": {
+              "database_contrast": {
+                "multiple": {
+                  "lower_95": 0.007136353151319115,
+                  "mean": 0.007241683268649058,
+                  "upper_95": 0.007345509331860162
+                },
+                "one": {
+                  "events": 9,
+                  "n": 941,
+                  "status": "unsupported"
+                }
+              },
+              "interval_note": "Profile-sampling only; not model-fitting uncertainty. Service predictions hold database group at one.",
+              "service_bin_adjusted_risk": {
+                "Q1": {
+                  "lower_95": 0.006033970643020185,
+                  "mean": 0.0061231474393810435,
+                  "upper_95": 0.006211044253643298
+                },
+                "Q2": {
+                  "lower_95": 0.007009991634546138,
+                  "mean": 0.007113472340008136,
+                  "upper_95": 0.0072154745201805925
+                },
+                "Q3": {
+                  "events": 9,
+                  "n": 941,
+                  "status": "unsupported"
+                },
+                "Q4": {
+                  "events": 3,
+                  "n": 493,
+                  "status": "unsupported"
+                }
+              }
+            },
+            "unhealthy": {
+              "database_contrast": {
+                "multiple": {
+                  "lower_95": 0.5943891395645226,
+                  "mean": 0.6026450803646264,
+                  "upper_95": 0.610706115119641
+                },
+                "one": {
+                  "lower_95": 0.5920399635636591,
+                  "mean": 0.6003179484142245,
+                  "upper_95": 0.6083902868998834
+                }
+              },
+              "interval_note": "Profile-sampling only; not model-fitting uncertainty. Service predictions hold database group at one.",
+              "service_bin_adjusted_risk": {
+                "Q1": {
+                  "lower_95": 0.5747346753994932,
+                  "mean": 0.5831631265892097,
+                  "upper_95": 0.5913053124626332
+                },
+                "Q2": {
+                  "lower_95": 0.5710700940870037,
+                  "mean": 0.5795083080836503,
+                  "upper_95": 0.5876623137943092
+                },
+                "Q3": {
+                  "lower_95": 0.5920399635636591,
+                  "mean": 0.6003179484142245,
+                  "upper_95": 0.6083902868998834
+                },
+                "Q4": {
+                  "lower_95": 0.580067584313752,
+                  "mean": 0.5884523622315333,
+                  "upper_95": 0.5965755406895454
+                }
+              }
+            }
+          },
+          "training_common_workload_intervals_across_service_bins": {
+            "avg_payload_kb": [
+              10.216000000000001,
+              142.07250000000002
+            ],
+            "peak_traffic_multiplier": [
+              1.17,
+              3.81
+            ],
+            "read_write_ratio": [
+              0.43,
+              0.92
+            ],
+            "requests_per_second": [
+              48.701,
+              450.20999999999987
+            ]
+          },
+          "validation_shared_profiles": 1760
+        },
+        "hybrid": {
+          "targets": {
+            "severe": {
+              "database_contrast": {
+                "multiple": {
+                  "lower_95": 0.006905696697135878,
+                  "mean": 0.007010421776165025,
+                  "upper_95": 0.007113500141010863
+                },
+                "one": {
+                  "events": 2,
+                  "n": 825,
+                  "status": "unsupported"
+                }
+              },
+              "interval_note": "Profile-sampling only; not model-fitting uncertainty. Service predictions hold database group at one.",
+              "service_bin_adjusted_risk": {
+                "Q1": {
+                  "lower_95": 0.005838725126725021,
+                  "mean": 0.005927406968141319,
+                  "upper_95": 0.006014650127722785
+                },
+                "Q2": {
+                  "lower_95": 0.006783390122446125,
+                  "mean": 0.006886278707856184,
+                  "upper_95": 0.006987543580480265
+                },
+                "Q3": {
+                  "events": 2,
+                  "n": 825,
+                  "status": "unsupported"
+                },
+                "Q4": {
+                  "events": 3,
+                  "n": 518,
+                  "status": "unsupported"
+                }
+              }
+            },
+            "unhealthy": {
+              "database_contrast": {
+                "multiple": {
+                  "lower_95": 0.5876986789138304,
+                  "mean": 0.59517041306119,
+                  "upper_95": 0.6030255199250517
+                },
+                "one": {
+                  "lower_95": 0.5853532188904544,
+                  "mean": 0.592848339213813,
+                  "upper_95": 0.6007240454090133
+                }
+              },
+              "interval_note": "Profile-sampling only; not model-fitting uncertainty. Service predictions hold database group at one.",
+              "service_bin_adjusted_risk": {
+                "Q1": {
+                  "lower_95": 0.5680840134501679,
+                  "mean": 0.5757425313040504,
+                  "upper_95": 0.5837615036416717
+                },
+                "Q2": {
+                  "lower_95": 0.5644094984523972,
+                  "mean": 0.572100762170736,
+                  "upper_95": 0.5801482923904998
+                },
+                "Q3": {
+                  "lower_95": 0.5853532188904544,
+                  "mean": 0.592848339213813,
+                  "upper_95": 0.6007240454090133
+                },
+                "Q4": {
+                  "lower_95": 0.5734046466023895,
+                  "mean": 0.5810144839788705,
+                  "upper_95": 0.5889909016316657
+                }
+              }
+            }
+          },
+          "training_common_workload_intervals_across_service_bins": {
+            "avg_payload_kb": [
+              9.883000000000001,
+              141.492
+            ],
+            "peak_traffic_multiplier": [
+              1.16,
+              3.84
+            ],
+            "read_write_ratio": [
+              0.43,
+              0.92
+            ],
+            "requests_per_second": [
+              48.238,
+              466.72
+            ]
+          },
+          "validation_shared_profiles": 1665
+        },
+        "on_prem": {
+          "targets": {
+            "severe": {
+              "database_contrast": {
+                "multiple": {
+                  "events": 8,
+                  "n": 1256,
+                  "status": "unsupported"
+                },
+                "one": {
+                  "events": 7,
+                  "n": 892,
+                  "status": "unsupported"
+                }
+              },
+              "interval_note": "Profile-sampling only; not model-fitting uncertainty. Service predictions hold database group at one.",
+              "service_bin_adjusted_risk": {
+                "Q1": {
+                  "lower_95": 0.005141082262653082,
+                  "mean": 0.005215978650421288,
+                  "upper_95": 0.005296418941488027
+                },
+                "Q2": {
+                  "events": 6,
+                  "n": 1766,
+                  "status": "unsupported"
+                },
+                "Q3": {
+                  "events": 7,
+                  "n": 892,
+                  "status": "unsupported"
+                },
+                "Q4": {
+                  "events": 6,
+                  "n": 499,
+                  "status": "unsupported"
+                }
+              }
+            },
+            "unhealthy": {
+              "database_contrast": {
+                "multiple": {
+                  "lower_95": 0.5867283630936466,
+                  "mean": 0.594983500398012,
+                  "upper_95": 0.6029924544971658
+                },
+                "one": {
+                  "lower_95": 0.5843790071859167,
+                  "mean": 0.5926481128529479,
+                  "upper_95": 0.6006632336543746
+                }
+              },
+              "interval_note": "Profile-sampling only; not model-fitting uncertainty. Service predictions hold database group at one.",
+              "service_bin_adjusted_risk": {
+                "Q1": {
+                  "lower_95": 0.5670830594229674,
+                  "mean": 0.5754438618678587,
+                  "upper_95": 0.5835242524643992
+                },
+                "Q2": {
+                  "lower_95": 0.5634033123740473,
+                  "mean": 0.5717810944438049,
+                  "upper_95": 0.5798726814760731
+                },
+                "Q3": {
+                  "lower_95": 0.5843790071859167,
+                  "mean": 0.5926481128529479,
+                  "upper_95": 0.6006632336543746
+                },
+                "Q4": {
+                  "lower_95": 0.5724115587079844,
+                  "mean": 0.5807462011530606,
+                  "upper_95": 0.5888087067225274
+                }
+              }
+            }
+          },
+          "training_common_workload_intervals_across_service_bins": {
+            "avg_payload_kb": [
+              10.42,
+              142.406
+            ],
+            "peak_traffic_multiplier": [
+              1.17,
+              3.83
+            ],
+            "read_write_ratio": [
+              0.43,
+              0.92
+            ],
+            "requests_per_second": [
+              48.5205,
+              450.0039999999999
+            ]
+          },
+          "validation_shared_profiles": 1660
+        }
+      },
+      "training_group_support": {
+        "cloud|Q1|one": {
+          "n": 2078,
+          "severe_events": 14,
+          "unhealthy_events": 1194
+        },
+        "cloud|Q2|multiple": {
+          "n": 249,
+          "severe_events": 0,
+          "unhealthy_events": 139
+        },
+        "cloud|Q2|one": {
+          "n": 1788,
+          "severe_events": 15,
+          "unhealthy_events": 1059
+        },
+        "cloud|Q3|multiple": {
+          "n": 1217,
+          "severe_events": 10,
+          "unhealthy_events": 777
+        },
+        "cloud|Q3|one": {
+          "n": 941,
+          "severe_events": 9,
+          "unhealthy_events": 554
+        },
+        "cloud|Q4|multiple": {
+          "n": 1411,
+          "severe_events": 13,
+          "unhealthy_events": 841
+        },
+        "cloud|Q4|one": {
+          "n": 493,
+          "severe_events": 3,
+          "unhealthy_events": 306
+        },
+        "hybrid|Q1|one": {
+          "n": 1977,
+          "severe_events": 12,
+          "unhealthy_events": 1188
+        },
+        "hybrid|Q2|multiple": {
+          "n": 200,
+          "severe_events": 3,
+          "unhealthy_events": 117
+        },
+        "hybrid|Q2|one": {
+          "n": 1782,
+          "severe_events": 19,
+          "unhealthy_events": 1043
+        },
+        "hybrid|Q3|multiple": {
+          "n": 1175,
+          "severe_events": 11,
+          "unhealthy_events": 701
+        },
+        "hybrid|Q3|one": {
+          "n": 825,
+          "severe_events": 2,
+          "unhealthy_events": 497
+        },
+        "hybrid|Q4|multiple": {
+          "n": 1425,
+          "severe_events": 10,
+          "unhealthy_events": 850
+        },
+        "hybrid|Q4|one": {
+          "n": 518,
+          "severe_events": 3,
+          "unhealthy_events": 306
+        },
+        "on_prem|Q1|one": {
+          "n": 1972,
+          "severe_events": 11,
+          "unhealthy_events": 1143
+        },
+        "on_prem|Q2|multiple": {
+          "n": 239,
+          "severe_events": 2,
+          "unhealthy_events": 144
+        },
+        "on_prem|Q2|one": {
+          "n": 1766,
+          "severe_events": 6,
+          "unhealthy_events": 1030
+        },
+        "on_prem|Q3|multiple": {
+          "n": 1256,
+          "severe_events": 8,
+          "unhealthy_events": 762
+        },
+        "on_prem|Q3|one": {
+          "n": 892,
+          "severe_events": 7,
+          "unhealthy_events": 524
+        },
+        "on_prem|Q4|multiple": {
+          "n": 1366,
+          "severe_events": 11,
+          "unhealthy_events": 779
+        },
+        "on_prem|Q4|one": {
+          "n": 499,
+          "severe_events": 6,
+          "unhealthy_events": 301
+        }
+      }
+    }
+  },
+  "rows": {
+    "event_driven": {
+      "test_used": 0,
+      "train": 24001,
+      "validation": 8000
+    },
+    "hybrid": {
+      "test_used": 0,
+      "train": 24167,
+      "validation": 8054
+    },
+    "microservices": {
+      "test_used": 0,
+      "train": 23660,
+      "validation": 7886
+    },
+    "monolith": {
+      "test_used": 0,
+      "train": 24093,
+      "validation": 8030
+    },
+    "serverless": {
+      "test_used": 0,
+      "train": 24069,
+      "validation": 8021
+    }
+  },
+  "split_assignment_sha256": "d418db71f6ab3c0177a4102cc7f270d1388cffd24e22e4fd23d9827a737a7364",
+  "threshold_status": "No structural threshold selected. Validation profile intervals omit model-fitting uncertainty; test confirmation and severe-risk threshold criterion remain outstanding.",
+  "versions": {
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "python": "3.13.6",
+    "scikit_learn": "1.10.0"
+  }
+}

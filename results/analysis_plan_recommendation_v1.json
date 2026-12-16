@@ -1,0 +1,46 @@
+{
+  "plan_version": 1,
+  "approval_basis": "User approved Phase 1 assessment and next step on 2026-12-16",
+  "dataset_path": "data/raw/distributed_system_architecture_stress_dataset.csv",
+  "dataset_sha256": "5e49baed7ed8110fde29b188b0d8038d13e798731e52239dc0480613b0d59992",
+  "unit": "CSV row described as a system snapshot; no timestamp or system/run identifier is available",
+  "targets": {
+    "unhealthy": "system_state != healthy",
+    "severe": "system_state in {cascading_failure, total_outage}",
+    "root_cause": "supporting descriptive label only"
+  },
+  "estimands": [
+    "Conditional association of architecture with unhealthy and severe outcomes at jointly supported workload and deployment profiles.",
+    "Within-architecture association of service/database counts and post-deployment operational metrics with outcomes; no causal interpretation.",
+    "Descriptive distribution of recorded root_cause values by architecture and state; no causal diagnosis."
+  ],
+  "recommendation_feature_policy": {
+    "candidate": "architecture_type",
+    "predictors": ["deployment_type", "requests_per_second", "avg_payload_kb", "read_write_ratio", "peak_traffic_multiplier"],
+    "eligibility_only": ["num_services"],
+    "excluded": ["num_databases", "communication_type", "cpu_utilization_percent", "memory_utilization_percent", "network_latency_ms", "packet_loss_percent", "avg_latency_ms", "p95_latency_ms", "error_rate_percent", "db_connection_pool_exhausted", "retry_storm_detected", "circuit_breaker_open", "system_state", "root_cause"],
+    "size_gate": "monolith eligible only for 1-4 services; other architectures eligible only for 5-59 services. At 1-4 services only monolith is observed, so abstain from comparative ranking. Exclude monolith at 5+ services.",
+    "support_gate": "Restrict estimates to shared workload/deployment support. Use the Phase 1 provisional local support minimum (>=100 rows and >=10 events and >=10 non-events per candidate/target) unless refined before test evaluation."
+  },
+  "split": {
+    "fractions": {"train": 0.6, "validation": 0.2, "test": 0.2},
+    "strata": ["architecture_type", "system_state"],
+    "seed": 42,
+    "algorithm": "Within each stratum, order zero-based CSV row indices by SHA-256(seed + ':' + row_index); assign floor(0.60*n) to train, then floor(0.20*n) to validation, remainder to test.",
+    "limitations": "Row-level split only. No temporal or system grouping is possible from the schema. Test metrics remain unopened until model and threshold choices are frozen."
+  },
+  "model_protocol": {
+    "training_population": "Non-monolith rows with 5-59 services for comparative recommendation model; monolith is excluded from comparative model because it has no size overlap with alternatives.",
+    "models": [
+      "Logistic regression (alpha=1.0, L2, unweighted; equivalent to C=1.0) with training-fitted standardization/one-hot encoding and pairwise interactions among architecture, deployment and workload features.",
+      "Random forest (250 trees, min_samples_leaf=50, max_features=sqrt, unweighted, random_state=42)."
+    ],
+    "probability_calibration": "Sigmoid calibration using five-fold stratified cross-validation on training only; seed 42. No class resampling or weights, to preserve prevalence calibration.",
+    "validation_metrics": ["average_precision", "prevalence_baseline", "roc_auc", "brier_score", "calibration_slope_intercept", "precision_recall_f1_at_validation_max_f1"],
+    "selection_rule": "Select per outcome by lowest validation Brier score only if it beats a constant training-prevalence predictor and average precision exceeds validation prevalence; otherwise abstain from model-based recommendation. Use logistic regression to break exact Brier ties.",
+    "risk_profile_estimand": "For each deployment, predict each non-monolith candidate's risk over the same validation workload profiles within a four-variable central support box derived from training only. These are conditional model estimates for the synthetic data, not causal effects or future predictions.",
+    "bootstrap": "1,000 paired resamples of validation reference workload profiles, seed 42; intervals quantify reference-profile sampling only, not model fitting or data-generation uncertainty.",
+    "test_policy": "No test predictions/metrics until model choice and thresholds are frozen using training and validation."
+  },
+  "status": "Frozen before any Phase 2 model evaluation. Label generation semantics still require reconciliation; baseline results are descriptive of this synthetic dataset only."
+}
