@@ -3,6 +3,9 @@ Source: https://www.kaggle.com/datasets/niladriroy0/distributed-system-architect
 Local file: distributed_system_architecture_stress_dataset.csv (user supplied; not bundled). SHA-256: `5e49baed7ed8110fde29b188b0d8038d13e798731e52239dc0480613b0d59992`.
 Audit reproduced from CSV using pandas: 200,000 rows, 21 columns, 0 missing cells, 0 exact duplicate rows.
 
+## Dataset description supplied by user (2026-12-16)
+The user describes the data as synthetic, system-informed snapshots of modern system architectures under varying loads, network conditions and failure scenarios. Each row is described as a momentary snapshot including architecture, traffic, resource, latency and failure-mechanism fields. Generation is described as rule-based behavior models inspired by distributed systems, reliability engineering and SRE, not production data, and containing no personal or proprietary information. The stated licence is CC BY-SA 4.0. These details are user-provided; source card/generation artifacts were not independently inspected in this audit. The description says `system_state` and `root_cause` emerge from nonlinear metric interactions rather than simple thresholds. The empirical audit found `error_rate_percent > 15` perfectly separates the severe target from healthy/degraded rows; resolve this apparent inconsistency against generator/label code before interpreting risk models. The CSV contains no timestamp or system/run ID despite being described as snapshots, so temporal ordering and future prediction are not established.
+
 ## Exact schema
 - `architecture_type`
 - `deployment_type`
@@ -47,7 +50,7 @@ microservices                5   32.0  59             1    1.0   4              
 monolith                     1    3.0   4             1    1.0   1                6.62  147.460  2690.02
 serverless                   5   32.0  59             1    1.0   4               10.55  148.995  3044.72
 ```
-Monolith services 1–4 versus 5–59 for others; no structural overlap. Monolith database count constant at 1. Marginal request ranges overlap but joint support is unverified. Severe events total 1,253 (0.6265%); unhealthy 104,721 (52.3605%).
+Monolith services 1–4 versus 5–59 for others; no structural overlap. Monolith database count constant at 1. Marginal request ranges overlap. The Phase 1 audit confirms nonempty central-90%-interval joint workload boxes across architectures within each deployment type; see `results/phase1_audit.json`. Severe events total 1,253 (0.6265%); unhealthy 104,721 (52.3605%).
 ## Root cause counts by state
 ```text
 system_state                cascading_failure  degraded  healthy  total_outage
@@ -68,4 +71,4 @@ degraded                   77.96  1540.75         110.33  3120.98               
 healthy                    40.35   249.90          53.12   300.00               0.00   5.00                    0.00   73.73
 total_outage              249.87   507.60         370.76   877.34              15.14  19.28                   92.48  100.00
 ```
-Sharp boundaries suggest rule-based generation; not proof. Verify generation scripts, licence, semantics, independence, flag relationships and joint support. Prior discussion reported synthetic origin; not independently verified here. No time or system identifiers in schema. No claim of real production representativeness. Phase 1 must reproduce and expand audit before approval.
+Sharp boundaries and an exact severe/error-rate separator are consistent with threshold proxies; they do not prove the generation rule. The user supplied synthetic provenance and CC BY-SA 4.0 licence details above. Verify source card/generation scripts, label semantics, and independence. No time or system identifiers are present in the schema. No production representativeness claim. Phase 1 audit is documented in `results/dataset_assessment.md`; user approval is required before implementation.

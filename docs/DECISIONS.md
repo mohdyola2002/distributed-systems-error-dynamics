@@ -11,7 +11,9 @@
 | D08 | Six agents plus orchestrator, LangGraph, deterministic tools | Proposed implementation |
 | D09 | Logistic/RF baselines, fixed split, calibration, bootstrap | Provisional protocol; freeze after audit |
 | D10 | Three-day core; dashboard optional | Proposed timebox |
-| D11 | API provider/budget and licence unresolved | Requires confirmation |
-| D12 | Phase 1 audit completed on supplied CSV; metadata gaps remain | 2026-12-16; CSV SHA-256 matches handover, counts and joint workload support reproduced; label proxies found; provenance/licence/label-generation semantics remain unverified. Phase 2 waits for user review/approval. |
+| D11 | API provider/budget unresolved; user supplied CC BY-SA 4.0 licence claim | Licence is user-provided; confirm source-card terms and attribution before redistribution. API choice/budget still requires decision. |
+| D12 | Phase 1 audit completed on supplied CSV; source/generator evidence remains incomplete | 2026-12-16; CSV SHA-256 matches handover, counts and joint workload support reproduced; synthetic provenance/licence described by user; label proxies found; generation and temporal semantics need verification. Phase 2 waits for user review/approval. |
+| D13 | Restrict architecture candidates to observed feasible structural sizes | 2026-12-16; user confirmed monolith only at 1–4 services and other architectures at 5–59; there is no same-size comparator for monolith, so abstain for comparative recommendation at 1–4 and exclude monolith at 5+; impacts recommendation eligibility and support checks |
+| D14 | Treat dataset as synthetic system-informed benchmark under user-stated CC BY-SA 4.0 | 2026-12-16; user supplied dataset description; no production-data claims; source card/generator not independently verified; described nonlinear label semantics conflict with observed perfect severe/error-rate separation and require reconciliation |
 
 For each new decision record date, alternatives, evidence, rationale, owner and impact. Never silently change research scope.
