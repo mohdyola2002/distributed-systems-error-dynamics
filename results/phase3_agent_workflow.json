@@ -162,7 +162,7 @@
       ],
       "method": "deterministic extraction from frozen project artifact",
       "source_path": "results/phase2_structural_results.json",
-      "source_sha256": "5a81becfd480472ec633fd222e2c8cc0d0a99e491ea09b3e245b6e03f85a215e",
+      "source_sha256": "cd7d77221d932f68b3c42f66cb62721c0afb325ead0c35f537503dc62760a5be",
       "split": "validation profiles; within architecture",
       "value": {
         "threshold_status": "No structural threshold selected. Validation profile intervals omit model-fitting uncertainty; test confirmation and severe-risk threshold criterion remain outstanding.",

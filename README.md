@@ -16,6 +16,8 @@ The integrated findings are in `results/research_report.md`, and the eight-slide
 
 The workflow is not a live LLM multi-agent system: no provider or budget was approved, and LangGraph/Pydantic were unavailable in the environment. The live deterministic/single-agent/multi-agent comparison remains open. Run the unit checks with `.venv/bin/python -m unittest discover -s tests -v`. The held-out Phase 2 evaluation was already run once and must not be rerun for tuning.
 
+For a guided, cell-by-cell walkthrough with explanations and embedded outputs, open `notebooks/research_project_walkthrough.ipynb` in Jupyter with the project `.venv` selected as its kernel. This environment has the scientific packages but not Jupyter/ipykernel; use an existing notebook environment or install/register ipykernel in `.venv` when package access is available. The notebook reruns audit and train/validation analyses, and reads (never recomputes) the frozen held-out test results.
+
 ## Initial Codex prompt
 Read AGENTS.md and all docs. Begin Phase 1 only: inspect the actual CSV, verify the audit and hash in DATASETS.md, assess label generation, provenance/licence, feature timing, common support and feasibility of both primary outcomes. Write results/dataset_assessment.md with reproducible commands and evidence, update PROGRESS and DECISIONS, then stop for my approval. Do not train final models or claim thresholds before approval. After approval follow IMPLEMENTATION_PLAN.md and report blockers and deviations.
 
