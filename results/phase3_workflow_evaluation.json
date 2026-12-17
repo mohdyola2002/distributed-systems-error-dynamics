@@ -1,0 +1,23 @@
+{
+  "api_comparison": "not_run_provider_and_budget_not_approved",
+  "command": ".venv/bin/python scripts/phase3_agent_workflow.py",
+  "cost_usd": 0,
+  "execution_mode": "deterministic_offline_role_pipeline_no_llm",
+  "finding_count": 6,
+  "python_version": "3.13.6",
+  "role_count": 6,
+  "run_id": "phase3-offline-evidence-workflow-v1",
+  "script_sha256": "a5b7016533ddbb3e22a8394b17968b4a4f81536c5cb6e3ef8b25d7810ebbf40d",
+  "source_hashes": {
+    "results/analysis_plan.json": "65e6e97e2aa70df5a76198fb62681039ea38ab0b0e12271ab506138141a40b8f",
+    "results/phase1_audit.json": "0bebde7982e5d46ca857ed30fa2f4f886b3233fdcb14c64da06744c37760b6d4",
+    "results/phase2_operational_profiles.json": "c58cbc466248435cab30844aa22c163abd7164a81e633928484bec0fed127652",
+    "results/phase2_structural_results.json": "5a81becfd480472ec633fd222e2c8cc0d0a99e491ea09b3e245b6e03f85a215e",
+    "results/phase2_test_results.json": "454b105ef722c2aba3036c9cd6a17a5ec5efcb7f383cd0f93d730b491c203453"
+  },
+  "status": "completed",
+  "test_split_reused": false,
+  "tool_calls": 19,
+  "verification_command": ".venv/bin/python -m unittest discover -s tests -v",
+  "workflow_sha256": "a6ab4634a48f390fa8575353e5bf46aa1c4d859dda5c19dbc17becb8fbbbdf63"
+}

@@ -11,6 +11,11 @@ Validation model development and within-architecture structural analysis are rep
 
 The frozen feature, estimand, support and split policy is in `results/analysis_plan.json`; the pre-evaluation test lock is preserved at `results/analysis_plan_test_lock.json`. The architecture size gate excludes monolith for 5+ services and requires abstention from comparative ranking at 1–4 services because no alternative architecture is observed in that size range. Findings remain limited by synthetic row snapshots, missing system/time identifiers, and the unresolved severe-label/error-rate rule discrepancy. The data do not support a production recommendation or meaningful structural risk threshold.
 
+## Day 3 workflow and deliverables
+The integrated findings are in `results/research_report.md`, and the eight-slide presentation is `results/presentation.html` (use arrow keys or the on-screen controls; print to PDF from a browser if needed). The local, deterministic, evidence-bound six-role prototype is `scripts/phase3_agent_workflow.py`; it reads saved artifacts only, applies role-specific evidence allowlists, validates evidence IDs, and records its run in `results/phase3_agent_workflow.json` and `results/phase3_workflow_evaluation.json`. Run it with `.venv/bin/python scripts/phase3_agent_workflow.py`.
+
+The workflow is not a live LLM multi-agent system: no provider or budget was approved, and LangGraph/Pydantic were unavailable in the environment. The live deterministic/single-agent/multi-agent comparison remains open. Run the unit checks with `.venv/bin/python -m unittest discover -s tests -v`. The held-out Phase 2 evaluation was already run once and must not be rerun for tuning.
+
 ## Initial Codex prompt
 Read AGENTS.md and all docs. Begin Phase 1 only: inspect the actual CSV, verify the audit and hash in DATASETS.md, assess label generation, provenance/licence, feature timing, common support and feasibility of both primary outcomes. Write results/dataset_assessment.md with reproducible commands and evidence, update PROGRESS and DECISIONS, then stop for my approval. Do not train final models or claim thresholds before approval. After approval follow IMPLEMENTATION_PLAN.md and report blockers and deviations.
 

@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A Multi-Agent Data-Driven Approach to Software Architecture Recommendation and Architecture-Specific Failure Risk Analysis</title>
+<style>
+:root{--ink:#13253b;--muted:#52657a;--paper:#f5f7fa;--white:#fff;--teal:#087e83;--blue:#4776a7;--gold:#c7792b;--red:#ad3636;--line:#d7e0e8;--soft:#e7f2f2}
+*{box-sizing:border-box}body{margin:0;background:#dfe5eb;color:var(--ink);font-family:Arial,Helvetica,sans-serif}.deck{width:100vw;height:100vh;display:flex;align-items:center;justify-content:center}.slide{display:none;position:relative;width:min(100vw,177.78vh);height:min(100vh,56.25vw);aspect-ratio:16/9;background:var(--paper);padding:5.3% 6.2% 5.2%;overflow:hidden}.slide.active{display:block}.cover{background:linear-gradient(115deg,#102740 0 59%,#e8f1f2 59%);color:white}.cover h1{max-width:52%;font-size:clamp(34px,4.3vw,68px);line-height:1.05;margin:7% 0 2.5%;letter-spacing:-1.4px}.cover .sub{max-width:48%;font-size:clamp(16px,1.5vw,25px);line-height:1.4;color:#c4d6e4}.cover .tag{font-size:14px;letter-spacing:2px;color:#8fe0d7;text-transform:uppercase}.network{position:absolute;right:3%;top:19%;width:38%;height:60%}.node{position:absolute;width:18%;aspect-ratio:1;border:2px solid #087e83;border-radius:50%;background:#e8f1f2;display:grid;place-items:center;color:#123047;font-size:clamp(11px,1vw,16px);font-weight:bold}.n1{left:8%;top:38%}.n2{left:41%;top:8%}.n3{left:69%;top:35%}.n4{left:42%;top:68%}.wire{position:absolute;height:3px;background:#41b6ae;transform-origin:left center;opacity:.9}.w1{left:23%;top:45%;width:31%;transform:rotate(-31deg)}.w2{left:55%;top:25%;width:29%;transform:rotate(27deg)}.w3{left:55%;top:73%;width:31%;transform:rotate(-36deg)}.w4{left:23%;top:52%;width:39%;transform:rotate(36deg)}.pulse{position:absolute;right:10%;bottom:12%;color:#345e69;font-size:clamp(13px,1.3vw,20px);max-width:28%;line-height:1.5}.eyebrow{color:var(--teal);font-size:14px;text-transform:uppercase;letter-spacing:1.8px;font-weight:700;margin:0 0 1.2%}.slide h2{font-size:clamp(26px,2.5vw,40px);line-height:1.1;margin:0 0 1.2%;letter-spacing:-.5px}.dek{font-size:clamp(14px,1.22vw,19px);line-height:1.35;color:var(--muted);margin:0 0 3%}.footer{position:absolute;bottom:2.3%;left:6.2%;right:6.2%;border-top:1px solid var(--line);padding-top:.8%;display:flex;justify-content:space-between;color:#68798b;font-size:clamp(9px,.75vw,12px)}.cover .footer{color:#afc3d2;border-color:#446077}.cols{display:grid;grid-template-columns:1fr 1fr;gap:4%}.cols.wide{grid-template-columns:1.3fr .7fr}.box{background:var(--white);border-left:4px solid var(--teal);padding:3.3% 4%;margin-bottom:2.4%;box-shadow:0 2px 10px #13253b0c}.box h3{margin:0 0 1.2%;font-size:clamp(16px,1.3vw,21px)}.box p,.box li{font-size:clamp(13px,1.02vw,16px);line-height:1.42;color:#344b60}.box p{margin:.5em 0}.box ul{margin:.4em 0;padding-left:1.2em}.metric{font-size:clamp(34px,4vw,62px);font-weight:700;color:var(--teal);letter-spacing:-1px}.metric.red{color:var(--red)}.metric.gold{color:var(--gold)}.label{font-size:clamp(12px,.95vw,15px);color:var(--muted);line-height:1.4}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:2.4%;margin:2% 0}.barrow{display:grid;grid-template-columns:155px 1fr 75px;align-items:center;gap:12px;margin:17px 0;font-size:clamp(12px,1vw,16px)}.track{height:24px;background:#dce5ec;border-radius:2px;position:relative}.bar{height:100%;background:var(--teal);border-radius:2px}.bar.base{background:#96a9b9}.bar.weak{background:var(--gold)}.bar.danger{background:var(--red)}.value{text-align:right;font-variant-numeric:tabular-nums;font-weight:700}.callout{padding:2.2% 2.8%;background:var(--soft);border-radius:3px;font-size:clamp(14px,1.12vw,18px);line-height:1.4}.callout.warn{background:#faeee7;border-left:4px solid var(--red)}.callout.good{border-left:4px solid var(--teal)}.small{font-size:clamp(11px,.85vw,14px);color:var(--muted);line-height:1.45}.table{width:100%;border-collapse:collapse;background:white;font-size:clamp(11px,.95vw,15px)}.table th,.table td{padding:1.2% 1.3%;border-bottom:1px solid var(--line);text-align:left}.table th{color:#fff;background:#173a52;font-weight:600}.table td.num{text-align:right;font-variant-numeric:tabular-nums}.tagline{display:inline-block;padding:6px 10px;background:#e5eded;color:#135f63;font-size:12px;font-weight:bold;letter-spacing:.6px;text-transform:uppercase}.step{display:grid;grid-template-columns:48px 1fr;gap:14px;align-items:start;margin:12px 0}.step b{width:38px;height:38px;border-radius:50%;background:#d7ecea;display:grid;place-items:center;color:#176b6d}.nav{position:fixed;right:18px;bottom:14px;display:flex;gap:8px;align-items:center;color:#53677b;font:13px Arial}.nav button{border:0;background:#173a52;color:#fff;padding:9px 14px;border-radius:3px;cursor:pointer}.nav button:hover{background:#087e83}.counter{min-width:52px;text-align:center}@media print{body{background:#fff}.deck{display:block;height:auto}.slide,.slide.active{display:block!important;width:100vw;height:56.25vw;page-break-after:always}.nav{display:none}} 
+</style>
+</head>
+<body>
+<main class="deck" aria-label="Research presentation">
+<section class="slide cover active" aria-label="Title slide">
+  <div class="tag">MSc Data Science Research</div>
+  <h1>A Multi-Agent Data-Driven Approach to Software Architecture Recommendation and Architecture-Specific Failure Risk Analysis</h1>
+  <p class="sub">What this synthetic benchmark can support—and where the evidence requires abstention</p>
+  <div class="network" aria-hidden="true"><i class="wire w1"></i><i class="wire w2"></i><i class="wire w3"></i><i class="wire w4"></i><span class="node n1">LOAD</span><span class="node n2">SERVICE</span><span class="node n3">STATE</span><span class="node n4">DATA</span></div>
+  <div class="pulse">200,000 snapshots<br>Held-out evaluation<br>Evidence-linked offline workflow</div>
+  <div class="footer"><span>Synthetic benchmark; not production guidance</span><span>1 / 8</span></div>
+</section>
+
+<section class="slide" aria-label="Study design">
+  <p class="eyebrow">Study design</p><h2>Comparable workload helps, but does not make architecture causal</h2>
+  <p class="dek">The analysis separates pre-deployment selection, within-architecture structure and post-deployment description.</p>
+  <div class="cols wide">
+    <div>
+      <div class="step"><b>1</b><div><strong>Recommendation model</strong><div class="small">Architecture + deployment + anticipated workload only; operational proxies excluded.</div></div></div>
+      <div class="step"><b>2</b><div><strong>Structural risk</strong><div class="small">Service/database groups compared within each architecture, adjusted for workload.</div></div></div>
+      <div class="step"><b>3</b><div><strong>Supporting profiles</strong><div class="small">Operational metrics and recorded causes summarized descriptively.</div></div></div>
+      <div class="box"><h3>Frozen split</h3><p>119,990 train · 39,991 validation · 40,019 test</p><p class="small">The row-level test was evaluated once. No system IDs or timestamps are available.</p></div>
+    </div>
+    <div>
+      <div class="box"><h3>Size eligibility</h3><p><b>Monolith:</b> 1–4 services only</p><p><b>Other architectures:</b> 5–59 services</p><p class="small">No competitor exists at 1–4 services, so no comparative ranking is supported there.</p></div>
+      <div class="box"><h3>Scope</h3><p>One synthetic dataset, five architecture types, multiple deployment types and workload conditions.</p><p class="small">Cost, maintainability and business constraints are not measured.</p></div>
+    </div>
+  </div>
+  <div class="footer"><span>Sources: E01, E03, E09, E10 · audit and frozen analysis plan</span><span>2 / 8</span></div>
+</section>
+
+<section class="slide" aria-label="Unhealthy model results">
+  <p class="eyebrow">Primary outcome 1 · unhealthy label</p><h2>The model classifies the synthetic label; it does not select a winning architecture</h2>
+  <p class="dek">Held-out results for supported non-monolith candidates, n = 31,985.</p>
+  <div class="metrics">
+    <div class="box"><div class="metric">0.799</div><div class="label">Average precision<br>prevalence baseline 0.622</div></div>
+    <div class="box"><div class="metric">0.711</div><div class="label">ROC-AUC</div></div>
+    <div class="box"><div class="metric">0.205</div><div class="label">Brier score<br>constant baseline 0.235</div></div>
+  </div>
+  <div class="box"><h3>Classification at the frozen validation cutoff</h3><div class="barrow"><span>Precision</span><div class="track"><div class="bar" style="width:65.6%"></div></div><span class="value">0.656</span></div><div class="barrow"><span>Recall</span><div class="track"><div class="bar" style="width:94.5%"></div></div><span class="value">0.945</span></div><div class="barrow"><span>F1</span><div class="track"><div class="bar" style="width:77.5%"></div></div><span class="value">0.775</span></div></div>
+  <div class="callout good">Interpretation: the selected workload model identifies “unhealthy” rows in this benchmark. It does not show that changing architecture would cause the risk to change.</div>
+  <div class="footer"><span>95% bootstrap intervals: AP 0.795–0.804 · ROC-AUC 0.706–0.716 · Brier 0.204–0.207 · E04</span><span>3 / 8</span></div>
+</section>
+
+<section class="slide" aria-label="Severe model results">
+  <p class="eyebrow">Primary outcome 2 · severe label</p><h2>Severe-risk discrimination is too weak for architecture decisions</h2>
+  <p class="dek">Only 207 severe rows among 31,985 supported comparator rows.</p>
+  <div class="cols">
+    <div>
+      <div class="box"><div class="metric red">0.0329</div><div class="label">Average precision<br>prevalence baseline 0.0065</div></div>
+      <div class="box"><div class="metric gold">0.530</div><div class="label">ROC-AUC · 95% interval 0.487–0.570<br>includes chance-level discrimination</div></div>
+    </div>
+    <div>
+      <div class="box"><h3>Frozen classifier cutoff</h3><p>Precision <b>0.073</b> · Recall <b>0.068</b> · F1 <b>0.070</b></p><p class="small">This cutoff was selected for classification on validation. It is not an operational action threshold.</p></div>
+      <div class="box"><h3>Calibration score</h3><p>Brier 0.006426 vs constant-prevalence 0.006430</p><p class="small">The small improvement does not establish a useful severe-risk model.</p></div>
+    </div>
+  </div>
+  <div class="callout warn">Decision: do not use severe-risk scores to rank architectures. Verify severe-label construction before any further risk modeling.</div>
+  <div class="footer"><span>E05 · one-time held-out evaluation · no test-based tuning</span><span>4 / 8</span></div>
+</section>
+
+<section class="slide" aria-label="Structural risk results">
+  <p class="eyebrow">Within-architecture structural analysis</p><h2>No tested service-count risk span reached the provisional five-point criterion</h2>
+  <p class="dek">Adjusted validation unhealthy-risk range across supported service groups, percentage points.</p>
+  <div class="box">
+    <div class="barrow"><span>Event-driven</span><div class="track"><div class="bar" style="width:48.5%"></div></div><span class="value">2.43 pp</span></div>
+    <div class="barrow"><span>Hybrid</span><div class="track"><div class="bar" style="width:62.8%"></div></div><span class="value">3.14 pp</span></div>
+    <div class="barrow"><span>Microservices</span><div class="track"><div class="bar" style="width:29.5%"></div></div><span class="value">1.48 pp</span></div>
+    <div class="barrow"><span>Monolith</span><div class="track"><div class="bar" style="width:34.1%"></div></div><span class="value">1.71 pp</span></div>
+    <div class="barrow"><span>Serverless</span><div class="track"><div class="bar" style="width:57.1%"></div></div><span class="value">2.85 pp</span></div>
+    <div class="barrow"><span>Provisional criterion</span><div class="track"><div class="bar danger" style="width:100%"></div></div><span class="value">5.00 pp</span></div>
+  </div>
+  <div class="callout">Held-out structural model changes were small or inconsistent. This is no evidence for a meaningful threshold under the tested models; it does not prove structure is irrelevant in real systems.</div>
+  <div class="footer"><span>Validation profile uncertainty omits model-fitting uncertainty · test confirmation E07</span><span>5 / 8</span></div>
+</section>
+
+<section class="slide" aria-label="Label validity and recorded cause">
+  <p class="eyebrow">Validity and diagnosis</p><h2>A simple error-rate rule perfectly separates the severe labels</h2>
+  <p class="dek">This conflicts with the supplied description that labels arise from nonlinear metric interactions.</p>
+  <div class="cols">
+    <div class="box"><h3>Observed rule probe</h3><div class="metric red">1,253 / 1,253</div><p>Severe rows have error rate above 15%.</p><p><b>0</b> severe rows fall below the rule; <b>0</b> healthy/degraded rows exceed it.</p><p class="small">An exact separator is evidence of label dependence in this file, not proof of the generator's source code.</p></div>
+    <div><div class="box"><h3>Root cause remains supporting</h3><p>Recorded categories and operational flags are strongly state-specific.</p><p>Profiles describe the dataset's labels; they do not validate a diagnosis or identify a causal mechanism.</p></div><div class="box"><h3>What is missing</h3><p>Generator source, label rules, system/run IDs and timestamps.</p></div></div>
+  </div>
+  <div class="callout warn">Verify the generator and label implementation before treating severe-risk results as evidence about independent failure mechanisms.</div>
+  <div class="footer"><span>Sources: E02, E08 · phase 1 audit and training-only profiles</span><span>6 / 8</span></div>
+</section>
+
+<section class="slide" aria-label="Recommendation decision">
+  <p class="eyebrow">Decision for architecture selection</p><h2>Abstain from a best-architecture ranking</h2>
+  <p class="dek">The healthy-label classifier is not enough to support a decision that should also account for severe failures.</p>
+  <div class="cols wide">
+    <div>
+      <div class="callout good"><strong>What the benchmark supports</strong><br>Conditional classification profiles for synthetic unhealthy labels within observed support.</div>
+      <div style="height:16px"></div>
+      <div class="callout warn"><strong>What it does not support</strong><br>A robust severe-risk ranking, causal architecture claims, future-system prediction or production recommendations.</div>
+    </div>
+    <div class="box"><h3>Abstention rules</h3><ul><li>Outside shared workload/deployment support</li><li>Monolith at 5+ services</li><li>Comparative ranking at 1–4 services</li><li>When severe-risk evidence is decision-critical</li></ul><p class="small">Costs, maintainability, capacity and business constraints are absent.</p></div>
+  </div>
+  <div class="footer"><span>Conditional associations only · user-confirmed size gate · E03–E05, E09–E10</span><span>7 / 8</span></div>
+</section>
+
+<section class="slide" aria-label="Workflow and next evidence">
+  <p class="eyebrow">Day 3 workflow and next evidence</p><h2>Evidence checks are implemented; live agent comparison remains open</h2>
+  <div class="cols">
+    <div class="box"><h3>Offline six-role workflow</h3><p>Workload · structural · reliability · recorded cause · threshold · recommendation</p><ul><li>Read-only allowlisted evidence IDs</li><li>Source hashes and split labels stored</li><li>19 bounded evidence requests</li><li>Eight tests passed</li></ul><p class="small">Deterministic Python orchestration; no LLM or LangGraph runtime was used.</p></div>
+    <div class="box"><h3>Next inputs needed</h3><div class="step"><b>1</b><div>Obtain the dataset source card, generator and label code.</div></div><div class="step"><b>2</b><div>For future claims, collect system IDs and time-ordered outcomes.</div></div><div class="step"><b>3</b><div>For live LLM evaluation, approve a provider and budget; then freeze prompts, rubric and task suite.</div></div><div class="step"><b>4</b><div>Add cost, maintainability and capacity evidence for practical architecture decisions.</div></div></div>
+  </div>
+  <div class="footer"><span>Current LLM/API cost: $0 · live comparison not run · test split remains report-only</span><span>8 / 8</span></div>
+</section>
+</main>
+<div class="nav"><button id="prev" aria-label="Previous slide">←</button><span class="counter" id="counter">1 / 8</span><button id="next" aria-label="Next slide">→</button><button onclick="window.print()">Print</button></div>
+<script>
+const slides=[...document.querySelectorAll('.slide')];let index=0;function show(i){index=(i+slides.length)%slides.length;slides.forEach((s,n)=>s.classList.toggle('active',n===index));document.getElementById('counter').textContent=`${index+1} / ${slides.length}`;document.title=`${index+1}. ${slides[index].querySelector('h1,h2')?.textContent||'Architecture Risk Study'}`}
+document.getElementById('prev').onclick=()=>show(index-1);document.getElementById('next').onclick=()=>show(index+1);document.addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();show(index+1)}if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();show(index-1)}});show(0);
+</script>
+</body>
+</html>

@@ -1,0 +1,527 @@
+{
+  "cost_usd": 0,
+  "evidence_registry": {
+    "E01_DATASET_AUDIT": {
+      "evidence_id": "E01_DATASET_AUDIT",
+      "limitations": [
+        "Synthetic provenance and generator code were user-described but not independently verified."
+      ],
+      "method": "deterministic extraction from frozen project artifact",
+      "source_path": "results/phase1_audit.json",
+      "source_sha256": "0bebde7982e5d46ca857ed30fa2f4f886b3233fdcb14c64da06744c37760b6d4",
+      "split": "all rows; descriptive audit",
+      "value": {
+        "columns": 21,
+        "duplicate_rows": 0,
+        "missing_cells": 0,
+        "rows": 200000,
+        "sha256": "5e49baed7ed8110fde29b188b0d8038d13e798731e52239dc0480613b0d59992"
+      }
+    },
+    "E02_SEVERE_LABEL_PROXY": {
+      "evidence_id": "E02_SEVERE_LABEL_PROXY",
+      "limitations": [
+        "This is a source-data label association, not proof of the generator's implementation."
+      ],
+      "method": "deterministic extraction from frozen project artifact",
+      "source_path": "results/phase1_audit.json",
+      "source_sha256": "0bebde7982e5d46ca857ed30fa2f4f886b3233fdcb14c64da06744c37760b6d4",
+      "split": "all rows; cross-tab label-rule probe",
+      "value": {
+        "error_rate_gt_15": {
+          "nonsevere_false": 198747,
+          "nonsevere_true": 0,
+          "severe_false": 0,
+          "severe_true": 1253
+        }
+      }
+    },
+    "E03_CLOUD_COMMON_SUPPORT": {
+      "evidence_id": "E03_CLOUD_COMMON_SUPPORT",
+      "limitations": [
+        "Support counts do not establish exchangeability or causal comparability."
+      ],
+      "method": "deterministic extraction from frozen project artifact",
+      "source_path": "results/phase1_audit.json",
+      "source_sha256": "0bebde7982e5d46ca857ed30fa2f4f886b3233fdcb14c64da06744c37760b6d4",
+      "split": "all rows; central workload support box",
+      "value": {
+        "architecture_counts": {
+          "event_driven": {
+            "n": 8259,
+            "severe": 53,
+            "states": {
+              "cascading_failure": 53,
+              "degraded": 4136,
+              "healthy": 4070,
+              "total_outage": 0
+            },
+            "unhealthy": 4189
+          },
+          "hybrid": {
+            "n": 8475,
+            "severe": 59,
+            "states": {
+              "cascading_failure": 59,
+              "degraded": 6014,
+              "healthy": 2402,
+              "total_outage": 0
+            },
+            "unhealthy": 6073
+          },
+          "microservices": {
+            "n": 8307,
+            "severe": 58,
+            "states": {
+              "cascading_failure": 58,
+              "degraded": 5323,
+              "healthy": 2926,
+              "total_outage": 0
+            },
+            "unhealthy": 5381
+          },
+          "monolith": {
+            "n": 8418,
+            "severe": 57,
+            "states": {
+              "cascading_failure": 57,
+              "degraded": 919,
+              "healthy": 7442,
+              "total_outage": 0
+            },
+            "unhealthy": 976
+          },
+          "serverless": {
+            "n": 8624,
+            "severe": 57,
+            "states": {
+              "cascading_failure": 57,
+              "degraded": 4994,
+              "healthy": 3573,
+              "total_outage": 0
+            },
+            "unhealthy": 5051
+          }
+        },
+        "deployment": "cloud"
+      }
+    },
+    "E04_UNHEALTHY_TEST_MODEL": {
+      "evidence_id": "E04_UNHEALTHY_TEST_MODEL",
+      "limitations": [
+        "Classifies synthetic snapshot labels; lacks temporal and system grouping.",
+        "Not a causal architecture contrast."
+      ],
+      "method": "deterministic extraction from frozen project artifact",
+      "source_path": "results/phase2_test_results.json",
+      "source_sha256": "454b105ef722c2aba3036c9cd6a17a5ec5efcb7f383cd0f93d730b491c203453",
+      "split": "one-time held-out test; non-monolith candidates",
+      "value": {
+        "average_precision": 0.7991093058396275,
+        "brier": 0.20528538284490458,
+        "constant_brier": 0.23510585747456292,
+        "events": 19896,
+        "model": "logistic_interactions",
+        "n": 31985,
+        "prevalence": 0.6220415819915586,
+        "prevalence_ap_baseline": 0.6220415819915586,
+        "roc_auc": 0.7107966928898832
+      }
+    },
+    "E05_SEVERE_TEST_MODEL": {
+      "evidence_id": "E05_SEVERE_TEST_MODEL",
+      "limitations": [
+        "Rare synthetic event; event count is limited.",
+        "The test split is final-reporting only and cannot be reused for tuning."
+      ],
+      "method": "deterministic extraction from frozen project artifact",
+      "source_path": "results/phase2_test_results.json",
+      "source_sha256": "454b105ef722c2aba3036c9cd6a17a5ec5efcb7f383cd0f93d730b491c203453",
+      "split": "one-time held-out test; non-monolith candidates",
+      "value": {
+        "average_precision": 0.032894031249264905,
+        "brier": 0.0064262808969719,
+        "constant_brier": 0.006429988763394208,
+        "events": 207,
+        "model": "random_forest",
+        "n": 31985,
+        "prevalence": 0.006471783648585274,
+        "prevalence_ap_baseline": 0.006471783648585274,
+        "roc_auc": 0.5303412289911016,
+        "roc_auc_ci": {
+          "lower_95": 0.48659528224643,
+          "upper_95": 0.5703198867870489
+        }
+      }
+    },
+    "E06_STRUCTURAL_VALIDATION": {
+      "evidence_id": "E06_STRUCTURAL_VALIDATION",
+      "limitations": [
+        "Profile intervals omit model-fitting uncertainty.",
+        "Adjusted associations are not causal effects."
+      ],
+      "method": "deterministic extraction from frozen project artifact",
+      "source_path": "results/phase2_structural_results.json",
+      "source_sha256": "5a81becfd480472ec633fd222e2c8cc0d0a99e491ea09b3e245b6e03f85a215e",
+      "split": "validation profiles; within architecture",
+      "value": {
+        "threshold_status": "No structural threshold selected. Validation profile intervals omit model-fitting uncertainty; test confirmation and severe-risk threshold criterion remain outstanding.",
+        "unhealthy_service_group_risk_span_percentage_points": {
+          "event_driven": 2.427,
+          "hybrid": 3.139,
+          "microservices": 1.477,
+          "monolith": 1.706,
+          "serverless": 2.854
+        }
+      }
+    },
+    "E07_STRUCTURAL_TEST": {
+      "evidence_id": "E07_STRUCTURAL_TEST",
+      "limitations": [
+        "Paired row bootstrap assumes independent rows.",
+        "Do not select features or thresholds using this result."
+      ],
+      "method": "deterministic extraction from frozen project artifact",
+      "source_path": "results/phase2_test_results.json",
+      "source_sha256": "454b105ef722c2aba3036c9cd6a17a5ec5efcb7f383cd0f93d730b491c203453",
+      "split": "one-time held-out test; within architecture",
+      "value": {
+        "event_driven": {
+          "brier_improvement_from_structure": -0.00012948716267271285,
+          "events": 4160,
+          "n": 8004,
+          "paired_bootstrap_95_difference": [
+            -0.000299114199450724,
+            3.144626071150288e-05
+          ]
+        },
+        "hybrid": {
+          "brier_improvement_from_structure": -6.601754321014985e-05,
+          "events": 5827,
+          "n": 8062,
+          "paired_bootstrap_95_difference": [
+            -0.00018178521473040404,
+            5.618648588087195e-05
+          ]
+        },
+        "microservices": {
+          "brier_improvement_from_structure": -9.716468826813887e-05,
+          "events": 5154,
+          "n": 7891,
+          "paired_bootstrap_95_difference": [
+            -0.0001975191628087633,
+            4.983583479434128e-06
+          ]
+        },
+        "monolith": {
+          "brier_improvement_from_structure": 1.5115284071054872e-05,
+          "events": 1063,
+          "n": 8034,
+          "paired_bootstrap_95_difference": [
+            -2.0806088102311407e-05,
+            4.878649723459663e-05
+          ]
+        },
+        "serverless": {
+          "brier_improvement_from_structure": -0.00023504618147983527,
+          "events": 4755,
+          "n": 8028,
+          "paired_bootstrap_95_difference": [
+            -0.0004097532232213539,
+            -5.360930121137712e-05
+          ]
+        }
+      }
+    },
+    "E08_ROOT_CAUSE_SCOPE": {
+      "evidence_id": "E08_ROOT_CAUSE_SCOPE",
+      "limitations": [
+        "Recorded labels are unverified diagnoses and can encode the outcome.",
+        "No causal root-cause claim."
+      ],
+      "method": "deterministic extraction from frozen project artifact",
+      "source_path": "results/phase2_operational_profiles.json",
+      "source_sha256": "c58cbc466248435cab30844aa22c163abd7164a81e633928484bec0fed127652",
+      "split": "training split only; descriptive profiles",
+      "value": {
+        "architecture_categories": [
+          "event_driven",
+          "hybrid",
+          "microservices",
+          "monolith",
+          "serverless"
+        ],
+        "scope": "Training split only; operational fields are post-deployment descriptive indicators."
+      }
+    },
+    "E09_RECOMMENDATION_FEATURE_POLICY": {
+      "evidence_id": "E09_RECOMMENDATION_FEATURE_POLICY",
+      "limitations": [
+        "Non-monolith only for comparative recommendation because size support is disjoint."
+      ],
+      "method": "deterministic extraction from frozen project artifact",
+      "source_path": "results/analysis_plan.json",
+      "source_sha256": "65e6e97e2aa70df5a76198fb62681039ea38ab0b0e12271ab506138141a40b8f",
+      "split": "frozen before test evaluation",
+      "value": {
+        "excluded": [
+          "operational metrics",
+          "outcome flags",
+          "system_state",
+          "root_cause"
+        ],
+        "predictors": [
+          "deployment_type",
+          "requests_per_second",
+          "avg_payload_kb",
+          "read_write_ratio",
+          "peak_traffic_multiplier"
+        ],
+        "size_gate": "monolith 1-4 only; non-monolith 5-59 only; abstain from comparative ranking at 1-4"
+      }
+    },
+    "E10_SPLIT_AND_LIMITS": {
+      "evidence_id": "E10_SPLIT_AND_LIMITS",
+      "limitations": [
+        "No system ID or timestamp; cannot estimate future-system generalization."
+      ],
+      "method": "deterministic extraction from frozen project artifact",
+      "source_path": "results/phase2_test_results.json",
+      "source_sha256": "454b105ef722c2aba3036c9cd6a17a5ec5efcb7f383cd0f93d730b491c203453",
+      "split": "frozen split final evaluation",
+      "value": {
+        "comparison_test_rows": 31985,
+        "policy": "No tuning, model choice, cutoff selection or threshold change using test results.",
+        "split_assignment_sha256": "d418db71f6ab3c0177a4102cc7f270d1388cffd24e22e4fd23d9827a737a7364",
+        "test_used_once": true,
+        "total_test_rows": 40019
+      }
+    }
+  },
+  "execution_mode": "deterministic_offline_role_pipeline_no_llm",
+  "findings": [
+    {
+      "decision": "restrict_to_supported_profiles",
+      "evidence_ids": [
+        "E01_DATASET_AUDIT",
+        "E03_CLOUD_COMMON_SUPPORT",
+        "E09_RECOMMENDATION_FEATURE_POLICY"
+      ],
+      "finding_id": "F_WORKLOAD",
+      "finding_type": "descriptive_support",
+      "quantitative_claims": [
+        {
+          "evidence_id": "E01_DATASET_AUDIT",
+          "metric": "dataset_rows",
+          "value": 200000.0,
+          "value_path": [
+            "rows"
+          ]
+        }
+      ],
+      "role": "workload",
+      "statement": "The audit covers 200,000 rows; cloud common-support counts exist for all five architectures. Apply the frozen size gate: monolith 1-4 only; non-monolith 5-59 only; abstain from comparative ranking at 1-4."
+    },
+    {
+      "decision": "no_structural_threshold",
+      "evidence_ids": [
+        "E06_STRUCTURAL_VALIDATION",
+        "E07_STRUCTURAL_TEST"
+      ],
+      "finding_id": "F_STRUCTURAL",
+      "finding_type": "within_architecture_association",
+      "quantitative_claims": [
+        {
+          "evidence_id": "E06_STRUCTURAL_VALIDATION",
+          "metric": "largest_unhealthy_service_group_span_pp",
+          "value": 3.139,
+          "value_path": [
+            "unhealthy_service_group_risk_span_percentage_points",
+            "hybrid"
+          ]
+        }
+      ],
+      "role": "structural",
+      "statement": "Validation service-group unhealthy-risk spans were all below five points (largest 3.139 points for hybrid); held-out structural Brier changes are small or inconsistent."
+    },
+    {
+      "decision": "severe_model_not_recommendation_grade",
+      "evidence_ids": [
+        "E04_UNHEALTHY_TEST_MODEL",
+        "E05_SEVERE_TEST_MODEL",
+        "E10_SPLIT_AND_LIMITS"
+      ],
+      "finding_id": "F_RELIABILITY",
+      "finding_type": "heldout_classification",
+      "quantitative_claims": [
+        {
+          "evidence_id": "E04_UNHEALTHY_TEST_MODEL",
+          "metric": "unhealthy_average_precision",
+          "value": 0.7991093058396275,
+          "value_path": [
+            "average_precision"
+          ]
+        },
+        {
+          "evidence_id": "E04_UNHEALTHY_TEST_MODEL",
+          "metric": "unhealthy_prevalence",
+          "value": 0.6220415819915586,
+          "value_path": [
+            "prevalence"
+          ]
+        },
+        {
+          "evidence_id": "E05_SEVERE_TEST_MODEL",
+          "metric": "severe_average_precision",
+          "value": 0.032894031249264905,
+          "value_path": [
+            "average_precision"
+          ]
+        },
+        {
+          "evidence_id": "E05_SEVERE_TEST_MODEL",
+          "metric": "severe_prevalence",
+          "value": 0.006471783648585274,
+          "value_path": [
+            "prevalence"
+          ]
+        },
+        {
+          "evidence_id": "E05_SEVERE_TEST_MODEL",
+          "metric": "severe_roc_auc",
+          "value": 0.5303412289911016,
+          "value_path": [
+            "roc_auc"
+          ]
+        }
+      ],
+      "role": "reliability",
+      "statement": "Held-out unhealthy AP was 0.799 vs prevalence 0.622; severe AP was 0.033 vs prevalence 0.0065, with ROC-AUC 0.530."
+    },
+    {
+      "decision": "request_generator_rules_before_diagnosis_claim",
+      "evidence_ids": [
+        "E02_SEVERE_LABEL_PROXY",
+        "E08_ROOT_CAUSE_SCOPE"
+      ],
+      "finding_id": "F_ROOT_CAUSE",
+      "finding_type": "label_validity_and_description",
+      "quantitative_claims": [
+        {
+          "evidence_id": "E02_SEVERE_LABEL_PROXY",
+          "metric": "severe_above_error_rule",
+          "value": 1253.0,
+          "value_path": [
+            "error_rate_gt_15",
+            "severe_true"
+          ]
+        },
+        {
+          "evidence_id": "E02_SEVERE_LABEL_PROXY",
+          "metric": "severe_below_error_rule",
+          "value": 0.0,
+          "value_path": [
+            "error_rate_gt_15",
+            "severe_false"
+          ]
+        },
+        {
+          "evidence_id": "E02_SEVERE_LABEL_PROXY",
+          "metric": "nonsevere_above_error_rule",
+          "value": 0.0,
+          "value_path": [
+            "error_rate_gt_15",
+            "nonsevere_true"
+          ]
+        }
+      ],
+      "role": "root_cause",
+      "statement": "The >15% error-rate probe separates severe labels exactly in the audited rows (1253 severe above the rule; 0 severe below; 0 non-severe above). Recorded causes remain descriptive only."
+    },
+    {
+      "decision": "report_no_threshold",
+      "evidence_ids": [
+        "E02_SEVERE_LABEL_PROXY",
+        "E05_SEVERE_TEST_MODEL",
+        "E06_STRUCTURAL_VALIDATION",
+        "E07_STRUCTURAL_TEST"
+      ],
+      "finding_id": "F_THRESHOLD",
+      "finding_type": "threshold_assessment",
+      "quantitative_claims": [],
+      "role": "threshold",
+      "statement": "No meaningful structural or operational risk threshold is supported: service-group ranges do not reach the provisional five-point unhealthy criterion, severe discrimination is weak, and the label rule is unresolved."
+    },
+    {
+      "decision": "abstain",
+      "evidence_ids": [
+        "E03_CLOUD_COMMON_SUPPORT",
+        "E04_UNHEALTHY_TEST_MODEL",
+        "E05_SEVERE_TEST_MODEL",
+        "E09_RECOMMENDATION_FEATURE_POLICY",
+        "E10_SPLIT_AND_LIMITS"
+      ],
+      "finding_id": "F_RECOMMENDATION",
+      "finding_type": "recommendation_abstention",
+      "quantitative_claims": [],
+      "role": "recommendation",
+      "statement": "Do not issue a best-architecture ranking from this benchmark. The unhealthy model classifies synthetic labels, severe-risk discrimination is weak, and cost/maintainability plus temporal and system-level evidence are absent. Abstain outside the frozen size and workload support gates."
+    }
+  ],
+  "roles": [
+    "workload",
+    "structural",
+    "reliability",
+    "root_cause",
+    "threshold",
+    "recommendation"
+  ],
+  "run_id": "phase3-offline-evidence-workflow-v1",
+  "status": "completed",
+  "tool_policy": {
+    "actual_calls": 19,
+    "allowlisted_evidence_ids": {
+      "recommendation": [
+        "E03_CLOUD_COMMON_SUPPORT",
+        "E04_UNHEALTHY_TEST_MODEL",
+        "E05_SEVERE_TEST_MODEL",
+        "E09_RECOMMENDATION_FEATURE_POLICY",
+        "E10_SPLIT_AND_LIMITS"
+      ],
+      "reliability": [
+        "E04_UNHEALTHY_TEST_MODEL",
+        "E05_SEVERE_TEST_MODEL",
+        "E10_SPLIT_AND_LIMITS"
+      ],
+      "root_cause": [
+        "E02_SEVERE_LABEL_PROXY",
+        "E08_ROOT_CAUSE_SCOPE"
+      ],
+      "structural": [
+        "E06_STRUCTURAL_VALIDATION",
+        "E07_STRUCTURAL_TEST",
+        "E09_RECOMMENDATION_FEATURE_POLICY"
+      ],
+      "threshold": [
+        "E02_SEVERE_LABEL_PROXY",
+        "E05_SEVERE_TEST_MODEL",
+        "E06_STRUCTURAL_VALIDATION",
+        "E07_STRUCTURAL_TEST"
+      ],
+      "workload": [
+        "E01_DATASET_AUDIT",
+        "E03_CLOUD_COMMON_SUPPORT",
+        "E09_RECOMMENDATION_FEATURE_POLICY"
+      ]
+    },
+    "max_calls_per_role": 5,
+    "max_calls_total": 24,
+    "read_only": true,
+    "retry_count": 0
+  },
+  "warnings": [
+    "No LLM or LangGraph runtime was used; roles are deterministic Python nodes.",
+    "No live single-agent or multi-agent model comparison was run; provider and budget were not approved.",
+    "The held-out test split was read only from its frozen final-result JSON; it was not re-evaluated or tuned."
+  ]
+}
