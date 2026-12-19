@@ -27,6 +27,7 @@ Return dataset_assessment.md after Phase 1; after analysis return experiment man
 ## Final research deliverables
 
 - Guided analysis notebook: `notebooks/main.ipynb`
+- Standalone end-to-end notebook (requires only the supplied raw CSV; computes the frozen split and all analyses inline, including train/validation selection and final test reporting): `notebooks/standalone_end_to_end.ipynb`
 - Integrated research report: `results/research_report.md`
 - Research-paper article source and Word document: `results/research_paper_article.md`, `results/research_paper.docx`
 - PowerPoint presentation: `results/research_presentation.pptx`
